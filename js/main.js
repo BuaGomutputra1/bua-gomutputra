@@ -117,9 +117,6 @@ document.querySelectorAll('.carousel').forEach(c => {
   addEventListener('resize', update); update();
 });
 
-// Scroll reveals (ending animation + fade-ups)
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll('.ending, .reveal').forEach(el => reduce ? el.classList.add('seen') : io.observe(el));
 
 // Case study: click any image to see it big (lightbox)
 const zoomables = document.querySelectorAll('.cs2 .blk figure img, .cs2 .fig img, .cs2 .card img, .cs2 .hero-img, .cs-head ~ .media img, .section img');
@@ -291,11 +288,10 @@ if (tocLinks.length) {
 
 // SideBy page extras
 if (document.body.classList.contains('cs2')) {
-  // cards tilt toward the mouse with a soft glow
+  // cards tilt toward the mouse
   if (matchMedia('(hover: hover)').matches && !reduce) document.querySelectorAll('.tilt-group > div').forEach(card => {
     card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%');
       card.style.transform = `perspective(800px) rotateX(${(.5 - y) * 8}deg) rotateY(${(x - .5) * 10}deg) translateY(-4px)`;
     });
     card.addEventListener('pointerleave', () => { card.style.transform = ''; });
@@ -316,12 +312,6 @@ if (document.body.classList.contains('cs2')) {
   // reading progress line next to the contents list
   const toc = document.querySelector('.toc');
   if (toc) { const prog = () => toc.style.setProperty('--p', Math.min(1, scrollY / (document.documentElement.scrollHeight - innerHeight))); addEventListener('scroll', prog, { passive: true }); prog(); }
-  // ending logo drifts with the mouse
-  const mark = document.querySelector('.thanks .mark'), end = document.querySelector('.thanks');
-  if (mark && !reduce && matchMedia('(hover: hover)').matches) end.addEventListener('pointermove', e => {
-    const r = end.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    mark.style.translate = `${x * 30}px ${y * 20}px`; mark.style.rotate = `${x * 6}deg`;
-  });
 }
 
 // Back button on every page except Home
