@@ -672,7 +672,7 @@ figcaption,.figcap{font-size:14px;color:var(--soft);margin-top:12px}
 
 
 /* about — sizes from the 1440 "About Me" Figma frame */
-.about-hero{position:relative;max-width:1440px;margin:0 auto;height:min(43.2vw,622px)}
+.about-hero{position:relative;max-width:1440px;margin:0 auto;height:min(49vw,705px)}
 .polaroid{position:absolute;width:min(18.96vw,273px);height:min(22.3vw,321px);background:#fff;padding:min(.9vw,13px) min(.9vw,13px) min(3.3vw,48px);box-shadow:0 10px 30px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.08)}
 .polaroid .ph-img{width:100%;height:100%;background:var(--tile) center/cover no-repeat}
 .p1{left:min(10.8vw,156px);top:min(5.38vw,78px);transform:rotate(-14deg)}
@@ -1334,3 +1334,4 @@ footer .cols a:hover{color:#fff}
 .gv-side{display:flex;flex-direction:column;gap:18px;max-width:440px}
 @media (max-width:767px){.og-give{grid-template-columns:1fr 1fr;gap:8px}.og-give figure{border-radius:10px}.gv-side{gap:10px}}
 @media (hover:hover){.polaroid{touch-action:none}}
+.intro p+p{margin-top:-.4em}
