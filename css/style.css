@@ -1340,3 +1340,30 @@ footer .cols a:hover{color:#fff}
   .about-hero{height:auto;min-height:min(43.2vw,622px);padding-bottom:min(3vw,40px)}
   .intro{position:relative;left:auto;top:auto;margin-left:min(53.2vw,766px);padding-top:min(8.96vw,129px);width:min(36vw,479px)}
 }
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.quick a{--rad:14px;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--rad);border:1px solid rgb(0 0 0 / .1);background:rgb(255 255 255 / .7);color:#141414;text-decoration:none;transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s}
+.q-ic{position:relative;flex:none;width:36px;height:36px;border-radius:calc(var(--rad) - 4px);display:grid;place-items:center;background:oklch(95% .03 215);transition:background .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.qi{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s,filter .3s,transform .3s}
+.qi.b{opacity:0;filter:blur(4px);transform:scale(.6)}
+.q-t{display:flex;flex-direction:column;line-height:1.15}
+.q-t b{font-weight:500;font-size:max(15px,min(1.18vw,17px))}
+.q-t small{font-family:var(--mono);font-size-adjust:.5;font-size:13px;color:rgb(0 0 0 / .55);transition:color .3s}
+@media (hover:hover){
+  .quick a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgb(0 0 0 / .1);border-color:rgb(0 168 206 / .45)}
+  .quick a:hover .q-ic{background:#00A8CE;color:#fff;transform:rotate(-8deg) scale(1.08)}
+  .quick a:hover small{color:#00A8CE}
+}
+.quick a:active{transform:scale(.97)}
+.q-mail.copied .qi.a{opacity:0;filter:blur(4px);transform:scale(.6)}
+.q-mail.copied .qi.b{opacity:1;filter:none;transform:none}
+.q-mail.copied .q-ic{background:oklch(72% .15 150);color:#fff}
+@media (max-width:767px){.quick{grid-template-columns:1fr 1fr;gap:8px}.quick a{padding:8px 10px;gap:10px}.q-ic{width:32px;height:32px}}
+/* About: bigger polaroids, roomier contact cards */
+@media (min-width:768px){
+  .about .polaroid{width:min(24vw,346px)}
+  .about .p1{left:min(5.5vw,80px);top:min(7vw,100px)}
+  .about .p2{left:min(24vw,346px);top:min(15vw,216px)}
+  .about-hero{min-height:min(52vw,750px)}
+}
+.quick{margin-top:30px}
+.q-t{gap:5px}
