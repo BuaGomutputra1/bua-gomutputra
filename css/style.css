@@ -1402,3 +1402,4 @@ footer .cols a:hover{color:#fff}
   .about .p1{top:min(8.5vw,122px)}
   .about .p2{top:min(15.5vw,223px)}
 }
+@media (min-width:768px){.about .polaroid{width:min(16.3vw,235px)}}
