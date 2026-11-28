@@ -648,10 +648,3 @@ if (jtf) {
   });
 })();
 
-// About quick contacts: email copies the address and swaps to a tick
-document.querySelectorAll('.q-mail').forEach(a => a.addEventListener('click', e => {
-  const addr = a.dataset.email; if (!navigator.clipboard || addr.includes('_HERE')) return;
-  e.preventDefault(); navigator.clipboard.writeText(addr);
-  const sm = a.querySelector('small'); a.classList.add('copied'); sm.textContent = 'Copied!';
-  clearTimeout(a._t); a._t = setTimeout(() => { a.classList.remove('copied'); sm.textContent = 'Click to copy'; }, 1800);
-}));
