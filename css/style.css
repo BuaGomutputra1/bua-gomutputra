@@ -1451,7 +1451,7 @@ footer>.upd{max-width:1440px;margin:0 auto;padding:0 min(3.19vw,46px) min(2.4vw,
 
 /* ===== Studio: the loom page ("Made on the side") ===== */
 .studio{--loom-h:min(30dvh,272px);--loom-e:60px;--side:min(8.3vw,120px);--inset:max(calc(var(--side) + 50px),56px);--thread:var(--blue);overflow-x:clip;background:var(--bg);color:var(--ink)}
-.studio .world{position:fixed;top:0;left:0;right:0;will-change:transform}
+.studio .world{position:fixed;top:0;left:0;right:0}
 .studio .label{display:block;margin-bottom:14px;font-family:var(--mono);font-size-adjust:.5;font-size:16px;color:var(--blue-text)}
 /* landing page graphics up top: swirls follow the mouse, light-cyan flowers scatter */
 .studio .top-art{position:absolute;left:0;right:0;top:0;height:min(64dvh,600px);z-index:-1;pointer-events:none;overflow:hidden}
