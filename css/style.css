@@ -1335,3 +1335,8 @@ footer .cols a:hover{color:#fff}
 @media (max-width:767px){.og-give{grid-template-columns:1fr 1fr;gap:8px}.og-give figure{border-radius:10px}.gv-side{gap:10px}}
 @media (hover:hover){.polaroid{touch-action:none}}
 .intro p+p{margin-top:-.4em}
+/* About hero: text in normal flow so the section grows with it and never overlaps the photos */
+@media (min-width:768px){
+  .about-hero{height:auto;min-height:min(43.2vw,622px);padding-bottom:min(3vw,40px)}
+  .intro{position:relative;left:auto;top:auto;margin-left:min(53.2vw,766px);padding-top:min(8.96vw,129px);width:min(36vw,479px)}
+}
