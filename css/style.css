@@ -1299,7 +1299,7 @@ footer .cols a:hover{color:#fff}
 .og figure,.og-strip figure{margin:0;overflow:hidden;border-radius:14px;background:var(--tile)}
 .og-row figure{flex:var(--r) 1 0;aspect-ratio:var(--r);min-width:0}
 .og img,.og-strip img{width:100%;height:100%;display:block;object-fit:cover}
-.og-txt{font-size:max(15px,min(1.39vw,20px));line-height:1.3;color:#1A1A1A;max-width:560px;margin-top:6px}
+.og-txt{font-size:max(15px,min(1.39vw,20px));line-height:1.3;color:#1A1A1A;margin-top:6px}
 .og-strip{display:flex;gap:min(1.04vw,15px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 6%;margin:0 -6%;-webkit-mask:linear-gradient(90deg,transparent,black 6% 94%,transparent);mask:linear-gradient(90deg,transparent,black 6% 94%,transparent)}
 .og-strip::-webkit-scrollbar{display:none}
 .og-strip figure{flex:0 0 auto;height:min(28vw,400px);aspect-ratio:var(--r);scroll-snap-align:center}
