@@ -335,6 +335,7 @@ function resize() {
 }
 // ---------- the heavy part: the cloth advances one beat at a time ----------
 const world = document.querySelector('.world');
+const foot = world.querySelector('footer');
 const STEP = () => (mobile ? 34 : 48);
 const RES = .42;   // first stretch: the cloth moves less than you scroll, it takes effort to weave
 let goal = 0, lastScroll = 0;                     // where the cloth is heading, before snapping to a notch
@@ -409,6 +410,10 @@ function tick() {
   if (key !== lastDrawn || dirty || beating) {
     lastDrawn = key; dirty = false;
     world.style.transform = `translate3d(0, ${-LS.d}px, 0)`;
+    // once the footer arrives, the loom stops being pinned and rides up just above it
+    const lift = Math.max(0, innerHeight - foot.getBoundingClientRect().top);
+    bar.style.transform = lift ? `translate3d(0, ${-lift}px, 0)` : '';
+    $hint.style.marginBottom = `${lift}px`;
     fell = bar.getBoundingClientRect().top + E + 2;
     const s2 = sheet.getBoundingClientRect(), cut = fell - s2.top, cutB = cut - LS.band, xs = LS.sx - s2.left;
     // woven up to the fell where the shuttle has passed; the rest of the newest strip is still bare warp
