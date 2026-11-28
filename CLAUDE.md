@@ -14,7 +14,7 @@ Recruiter-facing portfolio for Bua Gomutputra (USC Iovine and Young Academy, Des
 
 ## Figma
 - File key `N3jOTicxxLQXOPNjNI3eDV`, **Branding page** is the source of truth:
-  Landing page mock up `203:451` · About Me `207:733` · SideBy — Desktop `247:36` · Duolingo Poker — Desktop `260:55` · EcoPinet — Desktop `279:51` · BuzzTile — Desktop `330:17`
+  Landing page mock up `203:451` · About Me `207:733` · SideBy — Desktop `247:36` · Duolingo Poker — Desktop `260:55` · EcoPinet — Desktop `279:51` · BuzzTile — Desktop `330:17` · Studio — Desktop `390:17` (piece boxes are the `Studio / Piece` component `390:233`)
 - "Sync" / "sync figma" = update the site to match her mock-ups exactly (sizes from the 1440 frame written as `min(Xvw, Npx)`).
 - Only edit her mock-up frames to mirror changes she asked for. Photos in Figma are "Drop image: <file>" boxes when uploading isn't possible.
 
