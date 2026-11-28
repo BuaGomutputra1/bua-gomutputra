@@ -1312,3 +1312,25 @@ footer .cols a:hover{color:#fff}
   .og-strip figure{height:70vw}
 }
 .intro p strong{font-weight:600;color:#000}
+
+/* About: background swirls, hover lift, draggable polaroids, giving-back layout */
+.about .sheet{position:relative;overflow:hidden}
+.about .swirls{opacity:.9}
+.about .about-hero,.about .about-sec{position:relative;z-index:1}
+.og-row figure,.og-strip figure,.og-give figure{transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .4s ease}
+.og-strip{padding-block:14px;margin-block:-14px}
+@media (hover:hover){
+  .og-row figure:hover,.og-strip figure:hover,.og-give figure:hover{transform:translateY(-6px) rotate(-.6deg) scale(1.03);box-shadow:0 18px 40px rgb(0 0 0 / .16);z-index:2;position:relative}
+  .og-row figure:nth-child(even):hover,.og-strip figure:nth-child(even):hover{transform:translateY(-6px) rotate(.6deg) scale(1.03)}
+}
+.polaroid{cursor:grab;user-select:none;translate:var(--dx,0) var(--dy,0);transition:scale .4s cubic-bezier(.34,1.56,.64,1),rotate .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.polaroid img{pointer-events:none;-webkit-user-drag:none}
+.polaroid:hover{scale:1.04;rotate:4deg;box-shadow:0 22px 48px rgb(0 0 0 / .16),0 2px 6px rgb(0 0 0 / .1)}
+.p2:hover{rotate:-4deg}
+.polaroid.drag{cursor:grabbing;scale:1.07;transition:none}
+.og-give{display:grid;grid-template-columns:minmax(0,min(27vw,390px)) minmax(0,min(30vw,430px));gap:min(1.04vw,15px);align-items:end}
+.og-give figure{margin:0;overflow:hidden;border-radius:14px}
+.og-give img{width:100%;height:auto;display:block}
+.gv-side{display:flex;flex-direction:column;gap:18px;max-width:440px}
+@media (max-width:767px){.og-give{grid-template-columns:1fr 1fr;gap:8px}.og-give figure{border-radius:10px}.gv-side{gap:10px}}
+@media (hover:hover){.polaroid{touch-action:none}}

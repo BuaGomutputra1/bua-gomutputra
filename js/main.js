@@ -632,3 +632,18 @@ if (jtf) {
     grids.forEach(g => g.hidden = g.dataset.set !== b.dataset.show);
   }));
 }
+
+// About polaroids: hover brings one to the front, drag to move it around
+(() => {
+  const ps = document.querySelectorAll('.about .polaroid');
+  if (!ps.length) return;
+  let z = 5;
+  ps.forEach(p => {
+    let sx, sy, ox = 0, oy = 0;
+    p.addEventListener('pointerenter', () => { p.style.zIndex = ++z; });
+    p.addEventListener('pointerdown', e => { p.setPointerCapture(e.pointerId); p.classList.add('drag'); p.style.zIndex = ++z; sx = e.clientX - ox; sy = e.clientY - oy; });
+    p.addEventListener('pointermove', e => { if (!p.classList.contains('drag')) return; ox = e.clientX - sx; oy = e.clientY - sy; p.style.setProperty('--dx', ox + 'px'); p.style.setProperty('--dy', oy + 'px'); });
+    const end = () => p.classList.remove('drag');
+    p.addEventListener('pointerup', end); p.addEventListener('pointercancel', end);
+  });
+})();
