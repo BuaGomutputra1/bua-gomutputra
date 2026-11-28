@@ -1545,3 +1545,8 @@ footer>.upd{max-width:1440px;margin:0 auto;padding:0 min(3.19vw,46px) min(2.4vw,
 .quick{display:flex;flex-wrap:wrap}
 .quick a{flex:1 0 auto}
 .q-t{white-space:nowrap}
+
+/* One corner for every project tile and photo: just barely rounded (Home tiles, More work cards, About photos, Studio pieces) */
+:root{--photo-r:4px}
+.slot,.more-card,.og figure,.og-strip figure,.og-row figure,.og-give figure,.studio .patch{border-radius:var(--photo-r)}
+@media (max-width:767px){.og-row figure,.og-give figure{border-radius:var(--photo-r)}}

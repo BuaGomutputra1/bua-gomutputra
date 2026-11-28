@@ -706,3 +706,34 @@ if (jtf) {
   view.querySelector('.dv-x').addEventListener('click', () => view.close());
   view.addEventListener('click', e => { if (e.target === view) view.close(); });
 })();
+
+// Tiny UI sounds + haptics, site-wide: a soft tick when you hover something clickable, a soft tap when you press it,
+// and a short buzz on phones that support it. Browsers only allow sound after the first click or key press.
+(() => {
+  const SEL = 'a.slot, .more-card, .quick a, .nav .links a, .nav .name, .back-btn, .jt, .studio .patch, .f-links a, button';
+  let ctx = null, last = 0, hovered = null;
+  const unlock = () => { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') ctx.resume(); };
+  ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, unlock, { passive: true, capture: true }));
+  const blip = (f0, f1, len, vol) => {
+    if (!ctx || ctx.state !== 'running') return;
+    const now = performance.now(); if (now - last < 45) return; last = now;
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len + .02);
+  };
+  const tick = () => blip(2200, 1400, .035, .05);   // hover: barely-there
+  const tap = () => blip(700, 320, .07, .12);       // press: soft wooden tap
+  if (matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointerover', e => {
+      const el = e.target.closest(SEL);
+      if (el && el !== hovered) tick();
+      hovered = el;
+    }, { passive: true });
+  }
+  document.addEventListener('pointerdown', e => {
+    if (!e.target.closest(SEL)) return;
+    setTimeout(tap, 0);
+    if (e.pointerType === 'touch' && navigator.vibrate) navigator.vibrate(8);
+  }, { passive: true });
+})();
