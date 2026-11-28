@@ -175,10 +175,14 @@ if (slots.length && !reduce && 'IntersectionObserver' in window) {
 const swL = document.querySelector('.sw-l'), swR = document.querySelector('.sw-r');
 if (swL && swR && !reduce && matchMedia('(hover: hover)').matches) {
   let tx = 0, ty = 0, x = 0, y = 0;
-  addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  let lastMove = 0;
+  addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; lastMove = performance.now(); }, { passive: true });
   document.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
   const loop = () => {
-    x += (tx - x) * .06; y += (ty - y) * .06;
+    // calm down as you scroll towards the projects, and drift back to rest when the mouse is still
+    const calm = Math.max(.2, 1 - scrollY / 500), idle = performance.now() - lastMove > 2200;
+    const gx = idle ? 0 : tx * calm, gy = idle ? 0 : ty * calm;
+    x += (gx - x) * (idle ? .025 : .06); y += (gy - y) * (idle ? .025 : .06);
     swL.style.transform = `translate(${x * -46}px, ${y * 18}px) rotate(${x * 7}deg) scale(${1 + Math.abs(x) * .06}, ${1 - Math.abs(x) * .03})`;
     swR.style.transform = `translate(${x * 60}px, ${y * -14}px) rotate(${x * -5}deg) scale(${1 + Math.abs(x) * .05}, ${1 + y * .04})`;
     requestAnimationFrame(loop);
@@ -221,7 +225,8 @@ if (sheet && firstTile) {
     new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) { last = performance.now(); requestAnimationFrame(step); } }).observe(field);
     function step(now) {
       if (!running) return;
-      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      const calm = Math.max(.3, 1 - scrollY / 500);
+      const dt = Math.min(.05, (now - last) / 1000) * calm; last = now;
       const R = Math.max(90, 160 * k);
       for (const f of fl) {
         const half = f.s * k / 2;

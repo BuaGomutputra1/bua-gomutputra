@@ -1403,3 +1403,9 @@ footer .cols a:hover{color:#fff}
   .about .p2{top:min(15.5vw,223px)}
 }
 @media (min-width:768px){.about .polaroid{width:min(16.3vw,235px)}}
+/* Home hero: tagline + creds sit lower, closer to the projects, with more air between them */
+@media (min-width:768px){
+  .home .rotator.typer{margin-top:min(4.9vw,70px)}
+  .home .creds{margin-top:min(3.9vw,56px)}
+  .home .mosaic{padding-top:min(4.6vw,66px)}
+}
