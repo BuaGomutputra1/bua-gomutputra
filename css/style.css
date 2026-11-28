@@ -1553,3 +1553,14 @@ footer>.upd{max-width:1440px;margin:0 auto;padding:0 min(3.19vw,46px) min(2.4vw,
 
 /* Petal cursor everywhere: anything clickable, draggable or zoomable shows the coloured petal, never the browser's hand, magnifier or grab cursor */
 a,button,label,summary,select,[role="button"],.slot,a *,button *,.flip-card,.ps-cards,.ps-cards:active,.comb .cell,.r-panel figure img,.polaroid,.polaroid.drag,.piece,.piece.grab,.studio .patch,.studio .vbtn,.lightbox.on,.menu-btn{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='25.5' viewBox='-5 10 128 136'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3CfeComposite in2='SourceAlpha' operator='in' result='n'/%3E%3CfeMerge%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode in='n'/%3E%3C/feMerge%3E%3C/filter%3E%3Cg transform='rotate(-45 54 68)'%3E%3Cpath d='M53.92 0L78.64 24.87C85.53 31.77 95.15 40.48 100.04 48.56C105.12 56.9 107.79 66.48 107.75 76.24C107.75 95.6 99.93 106.57 87.05 119.51C76.57 106.2 65.65 94.19 54.08 81.89C49.85 86.4 43.97 93.4 39.67 97.36C12.93 122.06 47.2 135.72 69.83 135.47C36.01 136.21 -0.12 109.84 0 76.17C-0.01 66.63 2.54 57.27 7.38 49.06C12.44 40.46 22.52 31.4 29.78 24.15L53.92 0Z' fill='%23fff' stroke='%23fff' stroke-width='14' stroke-linejoin='round'/%3E%3Cpath d='M53.92 0L78.64 24.87C85.53 31.77 95.15 40.48 100.04 48.56C105.12 56.9 107.79 66.48 107.75 76.24C107.75 95.6 99.93 106.57 87.05 119.51C76.57 106.2 65.65 94.19 54.08 81.89C49.85 86.4 43.97 93.4 39.67 97.36C12.93 122.06 47.2 135.72 69.83 135.47C36.01 136.21 -0.12 109.84 0 76.17C-0.01 66.63 2.54 57.27 7.38 49.06C12.44 40.46 22.52 31.4 29.78 24.15L53.92 0Z' fill='%2300A8CE' filter='url(%23g)'/%3E%3C/g%3E%3C/svg%3E") 2 2,pointer !important}
+
+/* Title hierarchy: the Home name stays the biggest; About and Studio titles sit at 85% of it */
+.about .intro h1,.studio .kick h1{font-size:max(36px,min(4.72vw,68px))}
+/* Studio header rhythm: title, 32px, description, 20px, link, then a full 64px section gap before the cloth's fringe */
+.studio .kick{padding-bottom:calc(min(4.44vw,64px) + 24px)}
+.studio .kick-foot{margin-top:20px}
+@media (max-width:767px){
+  .about .intro h1,.studio .kick h1{font-size:38px}
+  .studio .kick{padding-bottom:64px}
+  .studio .kick-foot{margin-top:16px}
+}
