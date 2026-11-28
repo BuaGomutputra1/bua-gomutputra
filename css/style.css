@@ -1448,3 +1448,83 @@ footer>.upd{max-width:1440px;margin:0 auto;padding:0 min(3.19vw,46px) min(2.4vw,
 @media (max-width:767px){.desk{margin:0 20px 48px;border-radius:16px;padding:16px 16px 28px}}
 .piece{padding:0;background:none;border-radius:6px;overflow:hidden}
 .desk{height:min(72vw,1040px)}@media (max-width:767px){.desk{height:auto}}
+
+/* ===== Studio: the loom page ("Made on the side") ===== */
+.studio{--loom-h:min(30dvh,272px);--loom-e:60px;--side:min(8.3vw,120px);--inset:max(calc(var(--side) + 50px),56px);--thread:var(--blue);overflow-x:clip;background:var(--bg);color:var(--ink)}
+.studio .world{position:fixed;top:0;left:0;right:0;will-change:transform}
+.studio .label{font-family:var(--mono);font-size-adjust:.5;font-size:16px;color:var(--blue-text)}
+/* landing page graphics up top: swirls follow the mouse, light-cyan flowers scatter */
+.studio .top-art{position:absolute;left:0;right:0;top:0;height:min(64dvh,600px);z-index:-1;pointer-events:none;overflow:hidden}
+.studio .swirl{position:absolute;max-width:none;will-change:transform;opacity:.9}
+.studio .swl{left:-6vw;top:2vw;width:32.9vw}
+.studio .swr{left:52vw;top:-4vw;width:53vw}
+.studio .fl-field{position:absolute;inset:0}
+.studio .fl-one{position:absolute;left:0;top:0;will-change:transform}
+.studio .fl-one svg{display:block;width:100%;height:100%}
+.studio .kick{position:relative;z-index:0;padding:min(3.5dvh,32px) var(--inset) min(6dvh,56px)}
+.studio .kick h1{font-size:max(40px,min(5.6vw,80px));font-weight:600;letter-spacing:-.035em;line-height:1}
+.studio .kick p{font-size:max(15px,min(1.18vw,17px));line-height:1.5;color:rgb(0 0 0 / .65);margin-top:28px}
+.studio .kick-foot{display:flex;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:22px}
+.studio .jt{display:inline-flex;align-items:baseline;gap:6px;padding-bottom:3px;font-size:14px;color:var(--soft);
+  background:repeating-linear-gradient(90deg,var(--blue) 0 5px,transparent 5px 9px) bottom/100% 1.5px no-repeat;transition:color .2s}
+.studio .jt b{font-weight:500;color:var(--ink);transition:color .2s}
+.studio .jt span{transition:translate .25s cubic-bezier(.2,.8,.2,1)}
+.studio .jt:hover,.studio .jt:hover b{color:var(--blue-text)}
+.studio .jt:hover span{translate:3px 0}
+.studio .hear{white-space:nowrap;position:fixed;left:50%;bottom:calc(var(--loom-h) + var(--loom-e) + 14px);translate:-50% 0;z-index:5;margin:0;font-size:13px;color:var(--soft);background:#fff;padding:6px 12px;border-radius:999px;box-shadow:0 0 0 1px rgb(0 0 0 / .08);transition:opacity .4s,translate .4s;pointer-events:none}
+.studio .hear.off{opacity:0;translate:-50% 6px}
+/* the woven cloth the art sits on, with a fringe at the start and a tape down the edge */
+.studio .cloth{position:relative;margin:0 var(--inset);padding:min(3vw,40px);background-color:oklch(97.6% 0.003 223);border-radius:3px;
+  box-shadow:0 0 0 1px rgb(0 0 0 / .06),0 28px 50px -30px rgb(0 0 0 / .22),inset 7px 0 0 -3px rgb(0 0 0 / .05),inset -7px 0 0 -3px rgb(0 0 0 / .05)}
+.studio .cloth::before{content:"";position:absolute;left:12px;right:12px;top:-24px;height:24px;
+  background:repeating-linear-gradient(90deg,oklch(86% 0.004 223) 0 1.5px,transparent 1.5px 6px);
+  mask:linear-gradient(transparent,black);-webkit-mask:linear-gradient(transparent,black)}
+.studio .cloth::after{content:"";position:absolute;left:10px;top:0;bottom:0;width:14px;pointer-events:none;
+  background:repeating-linear-gradient(transparent 0 99px,oklch(30% 0.02 260 / .7) 99px 100px) left/14px 100% no-repeat,
+    repeating-linear-gradient(transparent 0 19px,oklch(30% 0.02 260 / .45) 19px 20px) left/8px 100% no-repeat,var(--cyan);
+  border-radius:2px;box-shadow:0 0 0 1px rgb(0 0 0 / .06)}
+.studio .quilt{position:relative}
+.studio .patch{position:absolute;padding:0;border:0;background:var(--tile);border-radius:4px;overflow:hidden;cursor:zoom-in;
+  transition:translate .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.studio .patch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.studio .patch canvas{position:absolute;left:0;top:0;pointer-events:none}
+.studio .patch::after{content:"";position:absolute;inset:6px;border-radius:1px;pointer-events:none;opacity:0;
+  background:repeating-linear-gradient(90deg,rgb(255 255 255 / .85) 0 6px,transparent 6px 11px) top/100% 1.5px no-repeat,
+    repeating-linear-gradient(90deg,rgb(255 255 255 / .85) 0 6px,transparent 6px 11px) bottom/100% 1.5px no-repeat,
+    repeating-linear-gradient(0deg,rgb(255 255 255 / .85) 0 6px,transparent 6px 11px) left/1.5px 100% no-repeat,
+    repeating-linear-gradient(0deg,rgb(255 255 255 / .85) 0 6px,transparent 6px 11px) right/1.5px 100% no-repeat}
+.studio .patch:hover,.studio .patch:focus-visible{translate:0 -3px;box-shadow:0 14px 30px -12px rgb(0 0 0 / .35)}
+.studio .patch:hover::after,.studio .patch:focus-visible::after{opacity:1}
+.studio .patch:focus-visible{outline:2px solid var(--thread);outline-offset:3px}
+.studio .tail{display:grid;place-content:center;text-align:center;gap:10px;padding:72px 24px 56px}
+.studio .tail h2{font-size:32px;font-weight:500;letter-spacing:-.02em}
+.studio .tail p{color:var(--muted)}
+.studio .world footer{margin-bottom:calc(var(--loom-h) + var(--loom-e))}
+/* the loom, always at the bottom of the screen */
+.studio .loombar{position:fixed;left:0;right:0;bottom:0;height:calc(var(--loom-h) + var(--loom-e));z-index:4;pointer-events:none}
+.studio .loombar canvas{position:absolute;inset:0;width:100%;height:100%}
+.studio .meter{display:none}
+.studio dialog.view{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}
+.studio dialog.view::backdrop{background:oklch(20% 0.014 260 / .82)}
+.studio .vbox{position:absolute;inset:0;display:grid;place-items:center;padding:56px 72px}
+.studio .vcard{margin:0;background:#fff;border-radius:20px;padding:12px;display:grid;gap:10px;max-width:min(1100px,100%)}
+.studio .vcard img{display:block;max-width:100%;max-height:calc(100dvh - 190px);border-radius:8px;margin:0 auto}
+.studio .vcard p{display:flex;justify-content:space-between;gap:16px;padding:2px 6px 4px;font-size:15px}
+.studio .vcard span{color:var(--muted);font-variant-numeric:tabular-nums}
+.studio .vbtn{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:1px solid rgb(255 255 255 / .2);background:rgb(255 255 255 / .08);color:#fff;font:inherit;font-size:18px;cursor:pointer}
+.studio .vbtn:hover{background:rgb(255 255 255 / .18)}
+.studio .vprev{left:16px}.studio .vnext{right:16px}
+.studio .vx{top:16px;right:16px;translate:none}
+@media (max-width:760px){
+  .studio{--loom-h:150px;--inset:30px;--side:20px}
+  .studio .swl{left:-20vw;top:30vw;width:60vw}.studio .swr{left:40vw;top:-6vw;width:90vw}
+  .studio .kick{padding-top:58px}
+  .studio .kick h1{font-size:15vw}
+  .studio .kick p{font-size:15px}
+  .studio .jt{display:inline;line-height:1.9}
+  .studio .kick-foot{gap:14px;margin-top:18px}
+  .studio .cloth::after{display:none}
+  .studio .vbox{padding:64px 12px}
+  .studio .vbtn{top:auto;bottom:16px;translate:none}
+  .studio .vx{top:16px;bottom:auto}
+}

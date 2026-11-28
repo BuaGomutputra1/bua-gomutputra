@@ -4,27 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio · Bua Gomutputra</title>
-<meta name="description" content="Art, sketches and side projects by Bua Gomutputra.">
+<meta name="description" content="Made on the side: paintings, sketches, prototypes and experiments by Bua Gomutputra, woven off a loom as you scroll.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&family=Goudy+Bookletter+1911&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=1795849465">
+<link rel="stylesheet" href="css/style.css?v=1795905144">
 </head>
-<body class="desk-page">
-<div class="sheet">
+<body class="studio">
+<div class="world">
 <nav class="nav">
   <a class="name" href="index.html">Bua Gomutputra</a>
   <button class="menu-btn" aria-label="Open menu">Menu</button>
   <div class="links"><a href="index.html#work">Work</a><a href="about.html">About</a><a href="archive.html" class="on">Studio</a><a href="resume.pdf" target="_blank">Resume ↗</a></div>
 </nav>
-<header class="desk-head">
-  <div>
-    <h1>Bits and pieces</h1>
-    <p>Paintings, sketches and things I’ve made outside of class and client work. Move anything around, or click a piece to see it up close.</p>
+<div class="top-art" aria-hidden="true"><img class="swirl swl" src="images/home/swirl-left.webp" alt=""><img class="swirl swr" src="images/home/swirl-right.webp" alt=""><div class="fl-field"></div></div>
+<header class="kick">
+  <span class="label">Studio</span>
+  <h1>Made on the side</h1>
+  <p>Not class, not client work. Just the paintings, sketches, prototypes and little experiments I make just to see what happens. 21 pieces so far, some finished, most not. Scroll to weave them off the loom, or click a piece to see it up close.</p>
+  <div class="kick-foot">
+    <a class="jt" href="jim-thompson.html">Weaving on the job? <b>See my textile and product design work at Jim Thompson</b> <span aria-hidden="true">→</span></a>
   </div>
 </header>
-<section class="desk" aria-label="Scattered artwork. Drag to move, click to enlarge."></section>
-<dialog class="desk-view"><button class="dv-x" type="button" aria-label="Close">✕</button><img alt=""><p></p></dialog>
-</div>
+<div class="cloth"><main class="quilt" aria-label="Artwork, woven as you scroll"></main></div>
+<section class="tail">
+  <h2>That’s everything so far :)</h2>
+  <p>More coming off the loom soon. Scroll back up and it all unweaves.</p>
+</section>
 <footer>
   <div class="in">
     <h2>See you around :)</h2>
@@ -32,7 +37,18 @@
   </div>
   <p class="upd">Last updated Nov 2026</p>
 </footer>
-<script>window.DESK=[{"src": "images/archive/a01.jpg", "cap": "Graphite study of fruit and leaves", "r": 0.69}, {"src": "images/archive/a02.jpg", "cap": "Teaching kids to draw", "r": 1.335}, {"src": "images/archive/a03.jpg", "cap": "Charcoal still life of glass jars", "r": 2.864}, {"src": "images/archive/a04.jpg", "cap": "Watercolour and ink still life", "r": 1.439}, {"src": "images/archive/a05.jpg", "cap": "Dolphin in mixed media", "r": 0.807}, {"src": "images/archive/a06.jpg", "cap": "Crumpled paper, falling", "r": 0.632}, {"src": "images/archive/a07.jpg", "cap": "Making a model in the studio", "r": 1.0}, {"src": "images/archive/a08.jpg", "cap": "Two landscapes in acrylic", "r": 0.738}, {"src": "images/archive/a09.jpg", "cap": "Laser-cut lamp, lit up", "r": 1.333}, {"src": "images/archive/a10.jpg", "cap": "Waterfall in mixed media", "r": 0.696}, {"src": "images/archive/a11.jpg", "cap": "Childhood memory, collage and oil", "r": 1.351}, {"src": "images/archive/a12.jpg", "cap": "Snowy rooftops and a lake", "r": 1.347}, {"src": "images/archive/a13.jpg", "cap": "Graphite figure on a train", "r": 0.686}, {"src": "images/archive/a14.jpg", "cap": "Bauhaus poster: the Wassily chair", "r": 0.68}, {"src": "images/archive/a15.jpg", "cap": "Hands in oil, two studies", "r": 0.687}, {"src": "images/archive/a16.jpg", "cap": "Me at 11, dreaming of being an illustrator", "r": 1.008}];</script>
-<script src="js/main.js?v=1795849539"></script>
+</div>
+<p class="hear">Click anywhere to hear the loom</p>
+<div class="loombar" aria-hidden="true"><canvas></canvas><span class="meter" hidden><b>0.00 m</b>woven</span></div>
+<dialog class="view" aria-label="Artwork viewer">
+  <div class="vbox">
+    <figure class="vcard"><img alt=""><p><b class="vcap"></b><span class="vnum"></span></p></figure>
+    <button class="vbtn vprev" type="button" aria-label="Previous piece">←</button>
+    <button class="vbtn vnext" type="button" aria-label="Next piece">→</button>
+    <button class="vbtn vx" type="button" aria-label="Close">✕</button>
+  </div>
+</dialog>
+<script src="js/main.js?v=1795905144"></script>
+<script src="js/studio.js?v=1795905144"></script>
 </body>
 </html>
