@@ -689,8 +689,8 @@ if (jtf) {
     const cols = Math.ceil(Math.sqrt(n * W / H)), rows = Math.ceil(n / cols), cw = W / cols, ch = H / rows;
     const cells = [...Array(cols * rows).keys()].sort(() => Math.random() - .5);
     els.sort(() => Math.random() - .5).forEach((el, i) => {
-      const r = +el.dataset.r, area = Math.min(W, 1440) * 0.2 * (0.9 + Math.random() * .25);
-      const w = Math.min(area * Math.sqrt(r) * 0.62, cw * .92, (ch * .92) * r), h = w / r;
+      const r = +el.dataset.r, area = Math.min(W, 1440) * 0.245 * (0.9 + Math.random() * .25);
+      const w = Math.min(area * Math.sqrt(r) * 0.62, cw * 1.02, (ch * 1.02) * r), h = w / r;
       const c = cells[i] % cols, ro = Math.floor(cells[i] / cols);
       const x = Math.max(20, Math.min(W - w - 24, c * cw + (cw - w) / 2 + (Math.random() - .5) * Math.max(0, cw - w) * .9));
       const y = Math.max(20, Math.min(H - h - 24, ro * ch + (ch - h) / 2 + (Math.random() - .5) * Math.max(0, ch - h) * .9));
