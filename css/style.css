@@ -1528,3 +1528,15 @@ footer>.upd{max-width:1440px;margin:0 auto;padding:0 min(3.19vw,46px) min(2.4vw,
   .studio .vbtn{top:auto;bottom:16px;translate:none}
   .studio .vx{top:16px;bottom:auto}
 }
+
+/* ===== Shared page titles: the Home name, About and Studio all use the same size, weight and spacing ===== */
+.hero h1,.about .intro h1,.studio .kick h1{font-size:max(40px,min(5.56vw,80px));font-weight:500;letter-spacing:0;line-height:1}
+.about .intro h1{margin-top:min(.28vw,4px);margin-bottom:min(2.22vw,32px)}
+.studio .kick{padding-top:min(3.06vw,44px)}
+.studio .kick p{margin-top:min(2.22vw,32px)}
+@media (max-width:767px){
+  .hero h1,.about .intro h1,.studio .kick h1{font-size:44px}
+  .about .intro h1{margin-bottom:24px}
+  .studio .kick p{margin-top:24px}
+  .studio .kick{padding-top:58px}
+}
