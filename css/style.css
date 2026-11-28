@@ -1540,3 +1540,8 @@ footer>.upd{max-width:1440px;margin:0 auto;padding:0 min(3.19vw,46px) min(2.4vw,
   .studio .kick p{margin-top:24px}
   .studio .kick{padding-top:58px}
 }
+
+/* About contact cards: each card is at least as wide as its words, and they wrap to a new row when there's no room */
+.quick{display:flex;flex-wrap:wrap}
+.quick a{flex:1 0 auto}
+.q-t{white-space:nowrap}
