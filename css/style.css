@@ -1315,7 +1315,7 @@ footer .cols a:hover{color:#fff}
 
 /* About: background swirls, hover lift, draggable polaroids, giving-back layout */
 .about .sheet{position:relative;overflow:hidden}
-.about .swirls{opacity:.9}
+.about .swirls{opacity:.9;transform:scaleX(-1)} /* mirrored, so About feels related to Home but not the same */
 .about .about-hero,.about .about-sec{position:relative;z-index:1}
 .og-row figure,.og-strip figure,.og-give figure{transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .4s ease}
 .og-strip{padding-block:14px;margin-block:-14px}
