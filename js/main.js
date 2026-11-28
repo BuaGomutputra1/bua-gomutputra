@@ -654,3 +654,55 @@ if (jtf) {
   });
 })();
 
+
+// Pinboard: scatter the artwork like prints on a desk; drag to move, click to enlarge, shuffle to re-throw
+(() => {
+  const desk = document.querySelector('.desk'), items = window.DESK;
+  if (!desk || !items) return;
+  const view = document.querySelector('.desk-view'), phone = () => matchMedia('(max-width:767px)').matches;
+  let z = 10;
+  const els = items.map(it => {
+    const el = document.createElement('figure'); el.className = 'piece'; el.tabIndex = 0;
+    el.innerHTML = `<img src="${it.src}" alt="${it.cap}" loading="lazy">`;
+    el.dataset.r = it.r; desk.appendChild(el);
+    const open = () => { view.querySelector('img').src = it.src; view.querySelector('img').alt = it.cap; view.querySelector('p').textContent = it.cap; view.showModal(); };
+    el.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+    let sx, sy, ox, oy, moved = false, down = false;
+    el.addEventListener('pointerdown', e => {
+      if (phone()) return;
+      down = true; moved = false; el.setPointerCapture(e.pointerId); el.classList.remove('flying');
+      el.style.zIndex = ++z; sx = e.clientX; sy = e.clientY; ox = parseFloat(el.style.left); oy = parseFloat(el.style.top);
+    });
+    el.addEventListener('pointermove', e => {
+      if (!down) return; const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      moved = true; el.classList.add('grab'); el.style.left = ox + dx + 'px'; el.style.top = oy + dy + 'px';
+    });
+    const up = () => { if (!down) return; down = false; el.classList.remove('grab'); if (!moved) open(); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', () => { down = false; el.classList.remove('grab'); });
+    el.addEventListener('click', () => { if (phone()) open(); });
+    return el;
+  });
+  const scatter = (animate) => {
+    if (phone()) { els.sort(() => Math.random() - .5).forEach(el => { el.style.rotate = ''; el.style.width = ''; desk.appendChild(el); }); desk.scrollLeft = 0; return; }
+    const W = desk.clientWidth, H = desk.clientHeight, n = els.length;
+    const cols = Math.ceil(Math.sqrt(n * W / H)), rows = Math.ceil(n / cols), cw = W / cols, ch = H / rows;
+    const cells = [...Array(cols * rows).keys()].sort(() => Math.random() - .5);
+    els.sort(() => Math.random() - .5).forEach((el, i) => {
+      const r = +el.dataset.r, area = Math.min(W, 1440) * 0.2 * (0.9 + Math.random() * .25);
+      const w = Math.min(area * Math.sqrt(r) * 0.62, cw * .92, (ch * .92) * r), h = w / r;
+      const c = cells[i] % cols, ro = Math.floor(cells[i] / cols);
+      const x = Math.max(20, Math.min(W - w - 24, c * cw + (cw - w) / 2 + (Math.random() - .5) * Math.max(0, cw - w) * .9));
+      const y = Math.max(20, Math.min(H - h - 24, ro * ch + (ch - h) / 2 + (Math.random() - .5) * Math.max(0, ch - h) * .9));
+      el.classList.toggle('flying', !!animate);
+      if (animate) el.style.transitionDelay = (i * 25) + 'ms';
+      el.style.width = w + 'px'; el.style.left = x + 'px'; el.style.top = y + 'px';
+      el.style.rotate = ((Math.random() - .5) * 22).toFixed(1) + 'deg'; el.style.zIndex = ++z;
+    });
+    if (animate) setTimeout(() => els.forEach(el => { el.classList.remove('flying'); el.style.transitionDelay = ''; }), 1400);
+  };
+  scatter(false);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => scatter(false), 200); });
+  view.querySelector('.dv-x').addEventListener('click', () => view.close());
+  view.addEventListener('click', e => { if (e.target === view) view.close(); });
+})();
