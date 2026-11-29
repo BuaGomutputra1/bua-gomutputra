@@ -1579,3 +1579,9 @@ a,button,label,summary,select,[role="button"],.slot,a *,button *,.flip-card,.ps-
   .og-row figure{flex:var(--r) 1 0;height:auto;aspect-ratio:var(--r);min-width:0;border-radius:var(--photo-r)}
   .og-row:has(> figure:nth-child(4)) figure{flex:0 0 calc((100% - 16px) / 3)}
 }
+
+/* Home creds: the school sits on its own line on phones, lined up under "Design" */
+.creds>span{display:inline-flex;align-items:baseline}
+@media (max-width:767px){
+  .creds .ct{display:flex;flex-direction:column}
+}
