@@ -2,7 +2,7 @@
 
 Recruiter-facing portfolio for Bua Gomutputra (USC Iovine and Young Academy, Design, Technology & Entrepreneurship of Innovation). Bua leads creative direction in Figma; Claude builds and maintains the site.
 
-- Live: https://buagomutputra1.github.io/bua-gomutputra/ (GitHub Pages from `main`, live ~1 min after push)
+- Live: https://nalinrampai.com (custom domain via `CNAME`, DNS on Cloudflare, DNS-only/grey cloud; GitHub Pages from `main`, live ~1 min after push). Old github.io URL redirects here.
 - Static HTML/CSS/JS, no build step: `index.html`, `about.html`, `sideby.html`, `duolingo-poker.html`, `ecopinet.html`, `buzztile.html`, `css/style.css`, `js/main.js`, images in `images/<project>/`.
 
 ## Every change
