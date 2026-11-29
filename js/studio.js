@@ -351,27 +351,21 @@ const $hint = document.querySelector('.hear');
 }, { passive: true }));
 function thock() {
   if (!actx || actx.state !== 'running') return;
-  const now = performance.now(); if (now - lastThock < 60) return; lastThock = now;
-  const t = actx.currentTime, out = actx.createGain(); out.gain.value = .9; out.connect(actx.destination);
-  // wooden knock: a short pitched body that drops quickly, like the beater hitting the cloth
+  const now = performance.now(); if (now - lastThock < 70) return; lastThock = now;
+  const t = actx.currentTime, out = actx.createGain(); out.gain.value = .55; out.connect(actx.destination);
+  // a soft, rounded wooden "tuk": low and warm, eased in so it never clicks, a little different every beat
+  const f0 = 230 + Math.random() * 50;
   const o = actx.createOscillator(), og = actx.createGain();
-  o.type = 'triangle'; o.frequency.setValueAtTime(420 + Math.random() * 40, t); o.frequency.exponentialRampToValueAtTime(180, t + .07);
-  og.gain.setValueAtTime(.0001, t); og.gain.exponentialRampToValueAtTime(.55, t + .004); og.gain.exponentialRampToValueAtTime(.0001, t + .11);
-  o.connect(og).connect(out); o.start(t); o.stop(t + .12);
-  // the attack: a bit of filtered noise so it sounds like wood, not a beep
-  const nb = actx.createBuffer(1, Math.floor(actx.sampleRate * .03), actx.sampleRate), nd = nb.getChannelData(0);
-  for (let i = 0; i < nd.length; i++) nd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / nd.length, 4);
+  o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * .62, t + .14);
+  og.gain.setValueAtTime(.0001, t); og.gain.exponentialRampToValueAtTime(.22, t + .012); og.gain.exponentialRampToValueAtTime(.0001, t + .2);
+  o.connect(og).connect(out); o.start(t); o.stop(t + .22);
+  // a breath of thread brushing through the warp
+  const nb = actx.createBuffer(1, Math.floor(actx.sampleRate * .09), actx.sampleRate), nd = nb.getChannelData(0);
+  for (let i = 0; i < nd.length; i++) { const k = i / nd.length; nd[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * k) * (1 - k); }
   const ns = actx.createBufferSource(); ns.buffer = nb;
-  const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1400; bp.Q.value = 1.2;
-  const ng = actx.createGain(); ng.gain.value = .5;
-  ns.connect(bp).connect(ng).connect(out); ns.start(t);
-  // the ratchet pawl clicking over a tooth
-  const tb = actx.createBuffer(1, Math.floor(actx.sampleRate * .015), actx.sampleRate), td = tb.getChannelData(0);
-  for (let i = 0; i < td.length; i++) td[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / td.length, 3);
-  const ts = actx.createBufferSource(); ts.buffer = tb;
-  const hp = actx.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 3200; hp.Q.value = 2.5;
-  const tg = actx.createGain(); tg.gain.value = .35;
-  ts.connect(hp).connect(tg).connect(out); ts.start(t + .05);
+  const lp = actx.createBiquadFilter(); lp.type = 'bandpass'; lp.frequency.value = 700 + Math.random() * 200; lp.Q.value = .6;
+  const ng = actx.createGain(); ng.gain.value = .07;
+  ns.connect(lp).connect(ng).connect(out); ns.start(t);
 }
 function sizeBody() {
   const travel = maxCloth();

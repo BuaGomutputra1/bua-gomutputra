@@ -1572,3 +1572,10 @@ a,button,label,summary,select,[role="button"],.slot,a *,button *,.flip-card,.ps-
   .nav .links{position:static;flex-basis:100%;background:transparent;box-shadow:none;padding:2px 0 22px;gap:16px}
   body:has(.nav.open) .back-btn{opacity:0;pointer-events:none}
 }
+
+/* About on phones: only the last section ("Off the clock") is a swipe strip; the other rows fit the screen, slightly smaller */
+@media (max-width:767px){
+  .og-row{overflow:visible;flex-wrap:wrap;margin:0;padding:0;scroll-snap-type:none}
+  .og-row figure{flex:var(--r) 1 0;height:auto;aspect-ratio:var(--r);min-width:0;border-radius:var(--photo-r)}
+  .og-row:has(> figure:nth-child(4)) figure{flex:0 0 calc((100% - 16px) / 3)}
+}
