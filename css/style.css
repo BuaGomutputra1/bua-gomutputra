@@ -1656,17 +1656,13 @@ body.home,body.about,body.studio{--head:oklch(17% 0.01 270);--ink:oklch(21% 0.01
 html[data-mode="night"] body.home,html[data-mode="night"] body.about,html[data-mode="night"] body.studio{--footer:oklch(12.5% 0.016 278)}
 :is(.home,.about,.studio) .nav{padding-right:max(20px,min(3.19vw,46px))}
 @media (max-width:1100px) and (min-width:761px){:is(.home,.about,.studio) .nav{padding-right:32px}}
-/* code-drawn swirls (B and G): palette colours, mid stop mixed in OKLCH so the blend never greys out */
-body.home,body.about,body.studio{--swirl:none;--sw-c:oklch(82% 0.1 212);--sw-m:oklch(84% 0.07 300);--sw-e:oklch(84% 0.09 32);--sw-o:.6}
-html[data-mode="night"] body.home,html[data-mode="night"] body.about,html[data-mode="night"] body.studio{--swirl:none;--sw-c:oklch(58% 0.1 198);--sw-m:oklch(46% 0.07 255);--sw-e:oklch(46% 0.08 300);--sw-o:.9}
-svg.sw{display:block;height:auto;overflow:visible}
-.sw-body{opacity:var(--sw-o)}
-.sw-cut{stroke:var(--bg)}
+body.home,body.about,body.studio{--swirl:hue-rotate(28deg) saturate(1.15) contrast(1.15)}
+html[data-mode="night"] body.home,html[data-mode="night"] body.about,html[data-mode="night"] body.studio{--swirl:hue-rotate(5deg) saturate(.9) brightness(.8)}
 
 /* Studio in Signal Ink / Night */
 .studio .kick p{color:var(--soft)}
 .studio .cloth{background-color:var(--bg)}
-.studio .swirl.swl,.studio .swirl.swr{height:auto;overflow:visible;opacity:1}
+.studio .top-art .swirl{filter:var(--swirl)}
 .studio .kick h1{color:var(--head)}
 html[data-mode="night"] .studio .hear{background:var(--tile);color:var(--ink);box-shadow:0 0 0 1px rgb(255 255 255 / .1)}
 html[data-mode="night"] .studio .cloth{box-shadow:0 0 0 1px rgb(255 255 255 / .08),inset 7px 0 0 -3px rgb(255 255 255 / .04),inset -7px 0 0 -3px rgb(255 255 255 / .04)}
