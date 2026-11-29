@@ -1635,3 +1635,19 @@ html[data-mode="night"] .home .slot .tag{background:oklch(22% 0.024 278 / .94)}
 html[data-mode="night"] .home .soon-badge{background:oklch(96% 0.012 200);color:oklch(18% 0.022 278)}
 /* name in Unbounded (wide, so a touch smaller than the Geist size) */
 .home .hero h1{font-family:"Unbounded",var(--font);font-weight:500;letter-spacing:-.025em;font-size:max(34px,min(4.7vw,68px))}
+/* hero: even rhythm between name, typed line and creds */
+.home .hero .rotator.typer{margin-top:max(18px,min(2.2vw,32px))}
+.home .hero .creds{margin-top:max(18px,min(2.2vw,32px))}
+/* flowers take the theme colour, and sit above the swirl stripes */
+body.home,body.about{--flower:none;--flower-c:oklch(84% 0.07 225)}
+html[data-mode="night"] body.home,html[data-mode="night"] body.about{--flower-c:oklch(52% 0.07 205)}
+:is(.home,.about) .flowers{z-index:1}
+:is(.home,.about) :is(.hero,main,.nav,.about-hero){position:relative;z-index:2}
+/* footer: "Last updated" lines up with the heading at every width */
+footer>.upd{padding-left:min(3.19vw,46px)}
+@media (max-width:1100px){footer>.upd{padding-left:48px}}
+@media (max-width:760px){footer>.upd{padding-left:20px;padding-right:20px}}
+/* About + Studio titles in Unbounded, a step under the home name */
+.about .intro h1,.studio .kick h1{font-family:"Unbounded",var(--font);font-weight:500;letter-spacing:-.025em;font-size:max(28px,min(3.6vw,52px))}
+@media (max-width:760px){.about .intro h1,.studio .kick h1{font-size:30px}}
+@media (max-width:760px){.home .hero h1,.about .intro h1{margin-left:-.06em}}
