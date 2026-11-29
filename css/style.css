@@ -1564,3 +1564,11 @@ a,button,label,summary,select,[role="button"],.slot,a *,button *,.flip-card,.ps-
   .studio .kick{padding-bottom:64px}
   .studio .kick-foot{margin-top:16px}
 }
+
+/* Phone menu: the links open inside the nav bar and push the page down, so they never sit on top of the title or projects */
+@media (max-width:767px){
+  .nav{flex-wrap:wrap;height:auto;min-height:48px}
+  .nav .name,.menu-btn{min-height:48px;display:flex;align-items:center}
+  .nav .links{position:static;flex-basis:100%;background:transparent;box-shadow:none;padding:2px 0 22px;gap:16px}
+  body:has(.nav.open) .back-btn{opacity:0;pointer-events:none}
+}
