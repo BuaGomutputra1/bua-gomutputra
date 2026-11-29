@@ -1668,3 +1668,44 @@ html[data-mode="night"] .studio .hear{background:var(--tile);color:var(--ink);bo
 html[data-mode="night"] .studio .cloth{box-shadow:0 0 0 1px rgb(255 255 255 / .08),inset 7px 0 0 -3px rgb(255 255 255 / .04),inset -7px 0 0 -3px rgb(255 255 255 / .04)}
 html[data-mode="night"] .studio .cloth::before{background:repeating-linear-gradient(90deg,oklch(40% 0.02 270) 0 1.5px,transparent 1.5px 6px)}
 .studio .top-art::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--lines) 0 1px,transparent 1px 2px);mask:radial-gradient(ellipse 70% 60% at 50% 30%,black 30%,transparent)}
+
+/* ===== Case studies: same white / charcoal base as the rest of the site, each keeps its own accent scheme ===== */
+body.cs2{--bg:oklch(99% 0.002 220);--nav:oklch(99% 0.002 220);--head:oklch(17% 0.01 270);--ink:oklch(21% 0.01 270);--soft:oklch(38% 0.012 270);--muted:oklch(52% 0.015 270);--footer:oklch(17% 0.01 270)}
+.cs2 .sheet,.theme-jt .sheet{background:var(--bg)}
+.cs2 .nav,.cs2 .nav .links{background:var(--nav)}
+.cs2 .nav{padding-right:max(20px,min(3.19vw,46px))}
+.cs2 .nav .links{margin-left:auto}
+.cs2 .mode-btn{display:grid;place-items:center;width:30px;height:30px;margin-left:max(20px,min(2.8vw,40px));border:0;border-radius:8px;background:none;color:var(--muted);transition:color .2s,background .2s}
+@media (max-width:1100px) and (min-width:761px){.cs2 .nav{padding-right:32px}}
+@media (max-width:760px){.cs2 .menu-btn{margin-left:auto;order:2}.cs2 .mode-btn{order:3;margin-left:14px}}
+.cs2 .nav .links a:hover,.cs2 .nav .name:hover{color:var(--ink)}
+.cs2 .sheet,.cs2 .nav{transition:background .4s}
+
+/* Night: charcoal page, light text, accents lifted so they read on dark, tints become dark tints */
+html[data-mode="night"] body.cs2{--bg:oklch(18% 0.022 278);--nav:oklch(18% 0.022 278);--footer:oklch(12.5% 0.016 278);--head:oklch(96% 0.012 200);--ink:oklch(89% 0.02 220);--soft:oklch(78% 0.03 230);--muted:oklch(68% 0.04 250);--tile:oklch(24% 0.026 278);--box:oklch(23% 0.026 278)}
+html[data-mode="night"] .theme-sideby.cs2{--accent:oklch(74% 0.12 282);--lav:oklch(25% 0.045 282);--lav2:oklch(36% 0.07 282)}
+html[data-mode="night"] .theme-duo.cs2{--accent:oklch(76% 0.17 137);--lav:oklch(25% 0.045 135);--lav2:oklch(36% 0.08 135)}
+html[data-mode="night"] .theme-eco.cs2{--accent:oklch(76% 0.13 140);--lav:oklch(25% 0.04 135);--lav2:oklch(36% 0.07 135)}
+html[data-mode="night"] .theme-buzz.cs2{--accent:oklch(80% 0.13 80);--lav:oklch(26% 0.04 85);--lav2:oklch(38% 0.07 85)}
+html[data-mode="night"] .theme-jt.cs2{--accent:oklch(76% 0.08 190);--lav:oklch(25% 0.025 190);--lav2:oklch(36% 0.04 190);--cream:oklch(18% 0.022 278)}
+html[data-mode="night"] .cs2 .cs-landing h1,html[data-mode="night"] .cs2 .blk h2{color:var(--head)}
+/* Night, case studies: light cards become lifted charcoal surfaces (depth from lighter surfaces, not shadows) */
+html[data-mode="night"] .cs2 :is(.decisions div,.goal-chips div,.face.before,.ms-view,.ms-arrow,.press-item,.press-item:hover,.areas li,.matrix table,.r-tabs button,.r-next,.walk,.walk:hover,.bee-list li,.jt-filter button,.ps-steps button,.ps-ctrl .ps-prev,.live-btn,.hotel,.ms-line .dot,.spikes){background:var(--tile);color:var(--ink);border-color:rgb(255 255 255 / .1);box-shadow:0 0 0 1px rgb(255 255 255 / .08)}
+html[data-mode="night"] .cs2 .ps-steps button.seen{background:oklch(32% 0.03 278)}
+html[data-mode="night"] .cs2 .flip-switch i{background:oklch(34% 0.03 278)}
+/* text that used the theme's dark colour now uses the light heading colour */
+html[data-mode="night"] .cs2 :is(.quote,.decisions b,.imp b,.press-item b,.hotel h3,.ps-count b,.ps-steps button.seen,.ps-ctrl .ps-prev,.imp-big,.imp-row b,.imp-nums b,.tech-tabs button[aria-selected=true],.walk,.areas i,.r-tabs span,.brief i,.r-next,.fhead span,.fn.lit){color:var(--head)}
+html[data-mode="night"] .cs2 :is(.ms-next,.hotel-copy>p:last-child,.imp-sub,.jt-row-text p,.face.before,.matrix th,.matrix td){color:var(--soft)}
+html[data-mode="night"] .cs2 .face.before b{text-decoration-color:rgb(255 255 255 / .35)}
+html[data-mode="night"] .toc a span{color:var(--muted)}
+/* paper-like things (the paper stack cards) stay paper, with dark text */
+html[data-mode="night"] .cs2 .ps-cards .pc{color:oklch(21% 0.01 270)}
+/* shared bits: back button and project-card labels */
+html[data-mode="night"] .cs2 .back-btn{background:oklch(26% 0.026 278 / .9);color:var(--ink);box-shadow:0 0 0 1px rgb(255 255 255 / .1)}
+html[data-mode="night"] .cs2 .slot .tag,html[data-mode="night"] .home .slot .tag{background:oklch(22% 0.024 278 / .94)}
+html[data-mode="night"] .cs2 :is(.imp-hero-text p,.imp span,.press-item .pd,.imp-row p,.imp-row span){color:var(--soft)}
+html[data-mode="night"] .cs2 .notes>div,html[data-mode="night"] .cs2 .notes>div :is(b,p){color:oklch(24% 0.03 140)!important}
+html[data-mode="night"] .cs2 .ps-cards .pc figcaption{color:oklch(40% 0.02 140)}
+html[data-mode="night"] .cs2 .ps-cards .pc figcaption b{color:oklch(24% 0.03 140)}
+html[data-mode="night"] .cs2 .pz-btn{color:oklch(24% 0.03 85)}
+html[data-mode="night"] .cs2 .ps-cards .pc figcaption b span{color:oklch(53% 0.13 140)}
