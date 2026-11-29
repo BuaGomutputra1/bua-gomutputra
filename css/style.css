@@ -1585,3 +1585,51 @@ a,button,label,summary,select,[role="button"],.slot,a *,button *,.flip-card,.ps-
 @media (max-width:767px){
   .creds .ct{display:flex;flex-direction:column}
 }
+
+/* ===== Signal Ink (day) + Signal Night: Home and About only. Case studies keep their own themes. ===== */
+body.home,body.about{
+  --bg:oklch(99% 0.002 220); --nav:oklch(99% 0.002 220); --footer:oklch(16% 0.07 285);
+  --head:oklch(16% 0.07 285); --ink:oklch(19% 0.06 285); --muted:oklch(52% 0.025 270); --soft:oklch(36% 0.045 285);
+  --tile:oklch(94% 0.01 230); --accent:oklch(58% 0.13 220); --blue:oklch(70% 0.14 215); --blue-text:oklch(50% 0.12 225);
+  --cyan:oklch(88% 0.07 210); --pink:oklch(80% 0.11 30); --box:oklch(96.5% 0.008 230);
+  --swirl:hue-rotate(28deg) saturate(1.15) contrast(1.15); --flower:saturate(1.2);
+  --lines:rgb(255 255 255 / .7);
+}
+html[data-mode="night"] body.home,html[data-mode="night"] body.about{
+  --bg:oklch(18% 0.022 278); --nav:oklch(18% 0.022 278); --footer:oklch(12.5% 0.016 278);
+  --head:oklch(96% 0.012 200); --ink:oklch(89% 0.02 220); --muted:oklch(68% 0.04 250); --soft:oklch(78% 0.03 230);
+  --tile:oklch(24% 0.026 278); --accent:oklch(78% 0.1 195); --blue:oklch(78% 0.1 195); --blue-text:oklch(82% 0.09 190);
+  --cyan:oklch(80% 0.09 180); --pink:oklch(84% 0.09 160); --box:oklch(23% 0.026 278);
+  --swirl:hue-rotate(5deg) saturate(.9) brightness(.8); --flower:hue-rotate(-20deg);
+  --lines:oklch(18% 0.022 278 / .5);
+}
+:is(.home,.about) .sheet{background:var(--bg);transition:background .4s}
+:is(.home,.about) .nav,:is(.home,.about) .nav .links{background:var(--nav);transition:background .4s}
+:is(.home,.about) .hero h1{color:var(--head)}
+:is(.home,.about) :is(.rotator,.intro p,.about-sec h2,.lately-text){color:var(--ink)}
+:is(.home,.about) :is(.nav .links a:hover,.nav .name:hover){color:var(--ink)}
+:is(.home,.about) .caret{background:var(--accent)}
+:is(.home,.about) .swirls{filter:var(--swirl)}
+:is(.home,.about) .flower svg{filter:var(--flower)}
+/* fluted-glass lines over the swirls only: the page's one texture moment */
+:is(.home,.about) .swirls::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--lines) 0 1px,transparent 1px 2px);mask:radial-gradient(ellipse min(48vw,700px) min(17vw,250px) at 50% min(14vw,200px),black 40%,transparent)}
+
+/* day/night toggle */
+.mode-btn{display:none}
+:is(.home,.about) .mode-btn{display:grid;place-items:center;width:30px;height:30px;margin-left:max(20px,min(2.8vw,40px));border:0;border-radius:8px;background:none;color:var(--muted);transition:color .2s,background .2s}
+:is(.home,.about) .nav .links{margin-left:auto}
+.mode-btn:hover{color:var(--ink);background:rgb(127 127 127 / .12)}
+.mode-btn svg{grid-area:1/1;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s,filter .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.mode-btn .moon,html[data-mode="night"] .mode-btn .sun{opacity:0;filter:blur(4px);transform:rotate(-40deg) scale(.7)}
+html[data-mode="night"] .mode-btn .moon{opacity:1;filter:none;transform:none}
+@media (max-width:760px){:is(.home,.about) .menu-btn{margin-left:auto;order:2}:is(.home,.about) .mode-btn{order:3;margin-left:14px}}
+/* night: About's light chips get lighter surfaces instead of white */
+html[data-mode="night"] :is(.home,.about) .back-btn{background:oklch(26% 0.026 278 / .9);color:var(--ink);box-shadow:0 0 0 1px rgb(255 255 255 / .1)}
+html[data-mode="night"] :is(.home,.about) .quick a{background:var(--tile);border-color:rgb(255 255 255 / .1);color:var(--head)}
+html[data-mode="night"] :is(.home,.about) .q-ic{background:oklch(32% 0.04 220);color:var(--ink)}
+html[data-mode="night"] :is(.home,.about) .q-t small{color:var(--muted)}
+html[data-mode="night"] .about .og-lab{color:var(--muted)}
+html[data-mode="night"] .about :is(.og-txt,.intro p){color:var(--ink)}
+html[data-mode="night"] .about .intro p strong{color:var(--blue-text)}
+html[data-mode="night"] .home .slot .tag{background:oklch(22% 0.024 278 / .94)}
+html[data-mode="night"] .home .soon-badge{background:oklch(96% 0.012 200);color:oklch(18% 0.022 278)}
