@@ -1633,3 +1633,5 @@ html[data-mode="night"] .about :is(.og-txt,.intro p){color:var(--ink)}
 html[data-mode="night"] .about .intro p strong{color:var(--blue-text)}
 html[data-mode="night"] .home .slot .tag{background:oklch(22% 0.024 278 / .94)}
 html[data-mode="night"] .home .soon-badge{background:oklch(96% 0.012 200);color:oklch(18% 0.022 278)}
+/* name in Unbounded (wide, so a touch smaller than the Geist size) */
+.home .hero h1{font-family:"Unbounded",var(--font);font-weight:500;letter-spacing:-.025em;font-size:max(34px,min(4.7vw,68px))}
