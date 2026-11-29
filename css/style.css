@@ -1656,3 +1656,9 @@ body.home,body.about{--head:oklch(17% 0.01 270);--ink:oklch(21% 0.01 270);--soft
 html[data-mode="night"] body.home,html[data-mode="night"] body.about{--footer:oklch(12.5% 0.016 278)}
 :is(.home,.about) .nav{padding-right:max(20px,min(3.19vw,46px))}
 @media (max-width:1100px) and (min-width:761px){:is(.home,.about) .nav{padding-right:32px}}
+/* code-drawn swirls (B and G): palette colours, mid stop mixed in OKLCH so the blend never greys out */
+body.home,body.about{--swirl:none;--sw-c:oklch(82% 0.1 212);--sw-m:oklch(84% 0.07 300);--sw-e:oklch(84% 0.09 32);--sw-o:.6}
+html[data-mode="night"] body.home,html[data-mode="night"] body.about{--swirl:none;--sw-c:oklch(58% 0.1 198);--sw-m:oklch(46% 0.07 255);--sw-e:oklch(46% 0.08 300);--sw-o:.9}
+svg.sw{display:block;height:auto;overflow:visible}
+.sw-body{opacity:var(--sw-o)}
+.sw-cut{stroke:var(--bg)}
