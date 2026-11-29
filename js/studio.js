@@ -10,7 +10,7 @@ const P = [
   ['hero-painting', 'At the easel'], ['a02', 'Teaching kids to draw'], ['make-lathe', 'Turning wood on a lathe'],
   ['a07', 'Making a model in the studio'], ['make-wiring', 'Wiring a circuit into a wooden prototype'], ['a16', 'Me at 11, dreaming of being an illustrator'],
 ].map(([f, cap]) => ({ src: `images/${/^a\d/.test(f) ? 'archive' : 'about'}/${f}.jpg`, cap }));
-const PALETTE = ['oklch(67.8% 0.125 221.6)', 'oklch(78% 0.1 358)', 'oklch(84% 0.08 213)', 'oklch(53.7% 0.099 221.3)', 'oklch(86% 0.06 358)'];
+const PALETTE = ['oklch(70% 0.14 215)', 'oklch(78% 0.11 30)', 'oklch(86% 0.07 210)', 'oklch(58% 0.13 220)', 'oklch(86% 0.07 32)'];
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -140,8 +140,16 @@ function drawPatch(p, top) {
 }
 
 // ---------- the loom, drawn like an ink study: seen from behind, warp running away into the cloth ----------
-const INK = 'oklch(22% 0 0)', PAPER = 'oklch(99.2% 0 0)', SHADE = 'oklch(93% 0.006 223)';
-const inkA = a => `oklch(22% 0 0 / ${a})`;
+// loom drawing tones follow day/night: dark ink on paper by day, light ink on charcoal at night
+let INK, PAPER, SHADE, INKL, CLOTH, NIGHT;
+function setTone() {
+  const n = NIGHT = document.documentElement.dataset.mode === 'night';
+  INKL = n ? '89% 0.015 220' : '21% 0.01 270';
+  INK = `oklch(${INKL})`; PAPER = n ? 'oklch(18% 0.022 278)' : 'oklch(99% 0.002 220)';
+  SHADE = n ? 'oklch(25% 0.026 278)' : 'oklch(93% 0.008 225)'; CLOTH = n ? 'oklch(22% 0.024 278)' : 'oklch(98.5% 0.003 225)';
+}
+setTone();
+const inkA = a => `oklch(${INKL} / ${a})`;
 // slanted parallel strokes inside whatever path is clipped
 function hatch(g, x0, y0, x1, y1, gap, slope, a, wv = .7) {
   g.strokeStyle = inkA(a); g.lineWidth = wv; g.beginPath();
@@ -244,7 +252,7 @@ function drawLoom() {
       const c = Math.min(p.sc - 1, Math.floor(lx / T)), r = Math.min(p.sr - 1, Math.floor((fy - qr.top - p.py) / T)), i = (r * p.sc + c) * 4, m = up ? 1 : .8;
       return `rgb(${p.sd[i] * m} ${p.sd[i + 1] * m} ${p.sd[i + 2] * m})`;
     }
-    return up ? 'oklch(82% 0.01 223)' : 'oklch(70% 0.01 223)';
+    return NIGHT ? (up ? 'oklch(52% 0.015 225)' : 'oklch(40% 0.015 225)') : (up ? 'oklch(82% 0.01 223)' : 'oklch(70% 0.01 223)');
   };
   for (let i = 0; i < n; i++) {
     const u = (i + .5) / n, up = (i + k) % 2 === 0, x0 = X(u, f0);
@@ -294,7 +302,7 @@ function drawLoom() {
   // back beam, nearest to you, wound with the warp
   beam(g, X(-gu - pw * .5, beamY), X(1 + gu + pw * .5, beamY), beamY, mobile ? 20 : 36, { band: () => {
     const xl = X(0, beamY), xr = X(1, beamY), r = mobile ? 10 : 18;
-    g.fillStyle = 'oklch(92% 0.02 213)'; g.fillRect(xl, beamY - r, xr - xl, r * 2);
+    g.fillStyle = NIGHT ? 'oklch(34% 0.035 210)' : 'oklch(92% 0.02 213)'; g.fillRect(xl, beamY - r, xr - xl, r * 2);
     g.strokeStyle = inkA(.25); g.lineWidth = .5; g.beginPath();
     for (let x = xl; x < xr; x += 2) { g.moveTo(x, beamY - r); g.lineTo(x + 1.2, beamY + r); }
     g.stroke();
@@ -328,11 +336,12 @@ function resize() {
   pats = makePatterns();
   // the sheet itself is plain woven cotton, same threads as the art
   { const u = Math.round(T * dpr), c = document.createElement('canvas'); c.width = c.height = 2 * u;
-    const g = c.getContext('2d'); g.fillStyle = 'rgb(250 250 251)'; g.fillRect(0, 0, 2 * u, 2 * u);
+    const g = c.getContext('2d'); g.fillStyle = CLOTH; g.fillRect(0, 0, 2 * u, 2 * u);
     g.globalCompositeOperation = 'multiply'; g.globalAlpha = .2; g.drawImage(pats.shade, 0, 0);
     sheet.style.backgroundImage = `url(${c.toDataURL()})`; sheet.style.backgroundSize = `${2 * T}px ${2 * T}px`; }
   layout();
 }
+addEventListener('modechange', () => { setTone(); resize(); });
 // ---------- the heavy part: the cloth advances one beat at a time ----------
 const world = document.querySelector('.world');
 const foot = world.querySelector('footer');
@@ -430,7 +439,7 @@ new ResizeObserver(sizeBody).observe(world);
 // ---------- landing page graphics: swirls follow the mouse, flowers drift and scatter ----------
 (() => {
   const art = document.querySelector('.top-art'), swL = art.querySelector('.swl'), swR = art.querySelector('.swr'), field = art.querySelector('.fl-field');
-  const shape = '<svg viewBox="0 0 303 303"><g filter="url(#fgrain)"><g fill="#C4F4FF"><path transform="translate(102 0)" d="M49.2819 0L71.8746 22.7288C78.1692 29.0348 86.9605 36.9919 91.4305 44.3803C96.0707 51.9994 98.512 60.7589 98.4737 69.683C98.478 87.3768 91.3284 97.4005 79.56 109.22C69.9777 97.0646 60.0041 86.0884 49.4222 74.8432C45.5561 78.9626 40.1844 85.3597 36.2592 88.9828C11.8177 111.553 43.1403 124.037 63.8191 123.81C88.9084 123.536 106.508 102.341 131.346 102.373C151.225 102.456 160.957 111.521 174.192 124.782L190.354 141L201 151.682L177.191 175.539C171.632 181.104 164.661 188.65 158.273 192.856C152.446 196.706 145.862 199.269 138.968 200.377C126.004 202.47 112.743 199.24 102.191 191.419C109.009 173.606 112.76 156.073 97.789 139.858C88.6575 129.964 74.6094 130.805 62.1519 131.075C31.2435 131.748 -0.111982 100.387 0.000300667 69.6102C-0.00650436 60.8963 2.3225 52.3404 6.74492 44.8345C11.3664 36.9757 20.5783 28.6985 27.2204 22.0703L49.2819 0Z"/><path transform="translate(0 102)" d="M67.2974 0.101176C68.2577 0.0300902 69.2205 -0.00353713 70.1834 0.000293855C89.1224 0.147574 98.9765 8.57063 111.221 21.0328C104.972 30.205 85.3796 58.3155 96.8193 69.4194C104.613 76.9843 112.249 70.7258 120.625 68.1062C125.987 66.3865 131.573 65.4662 137.203 65.3743C154.114 65.0584 169.255 71.6707 181.276 83.4531C193.944 95.8829 201.057 112.902 200.997 130.651C201.095 139.406 198.86 148.03 194.518 155.637C189.691 164.01 179.663 173.068 172.516 180.194L151.701 201L127.481 176.831C115.199 164.572 107.356 158.357 103.255 140.486C100.979 127.725 103.251 116.78 109.533 105.653C121.124 116.375 133.652 121.798 149.56 122.728C162.598 123.49 175.649 117.398 176.036 102.846C176.219 95.9311 172.401 88.304 167.536 83.5229C162.108 78.1872 154.583 74.383 147.112 73.0265C132.783 70.2673 119.331 74.292 107.561 82.5669C102.89 85.8509 98.4402 89.7249 93.4633 92.5147C86.2104 96.5691 78.0296 98.6711 69.7207 98.6144C60.5787 98.5979 51.6211 96.0426 43.8459 91.2339C36.9433 87.0032 28.7693 78.1157 22.8403 72.1794L0 49.2965C6.61694 42.4552 13.5003 35.7425 20.2203 29.0038C34.9746 14.2077 44.6661 1.64932 67.2974 0.101176Z"/></g></g></svg>';
+  const shape = '<svg viewBox="0 0 303 303"><g filter="url(#fgrain)"><g style="fill:var(--flower-c,#C4F4FF)"><path transform="translate(102 0)" d="M49.2819 0L71.8746 22.7288C78.1692 29.0348 86.9605 36.9919 91.4305 44.3803C96.0707 51.9994 98.512 60.7589 98.4737 69.683C98.478 87.3768 91.3284 97.4005 79.56 109.22C69.9777 97.0646 60.0041 86.0884 49.4222 74.8432C45.5561 78.9626 40.1844 85.3597 36.2592 88.9828C11.8177 111.553 43.1403 124.037 63.8191 123.81C88.9084 123.536 106.508 102.341 131.346 102.373C151.225 102.456 160.957 111.521 174.192 124.782L190.354 141L201 151.682L177.191 175.539C171.632 181.104 164.661 188.65 158.273 192.856C152.446 196.706 145.862 199.269 138.968 200.377C126.004 202.47 112.743 199.24 102.191 191.419C109.009 173.606 112.76 156.073 97.789 139.858C88.6575 129.964 74.6094 130.805 62.1519 131.075C31.2435 131.748 -0.111982 100.387 0.000300667 69.6102C-0.00650436 60.8963 2.3225 52.3404 6.74492 44.8345C11.3664 36.9757 20.5783 28.6985 27.2204 22.0703L49.2819 0Z"/><path transform="translate(0 102)" d="M67.2974 0.101176C68.2577 0.0300902 69.2205 -0.00353713 70.1834 0.000293855C89.1224 0.147574 98.9765 8.57063 111.221 21.0328C104.972 30.205 85.3796 58.3155 96.8193 69.4194C104.613 76.9843 112.249 70.7258 120.625 68.1062C125.987 66.3865 131.573 65.4662 137.203 65.3743C154.114 65.0584 169.255 71.6707 181.276 83.4531C193.944 95.8829 201.057 112.902 200.997 130.651C201.095 139.406 198.86 148.03 194.518 155.637C189.691 164.01 179.663 173.068 172.516 180.194L151.701 201L127.481 176.831C115.199 164.572 107.356 158.357 103.255 140.486C100.979 127.725 103.251 116.78 109.533 105.653C121.124 116.375 133.652 121.798 149.56 122.728C162.598 123.49 175.649 117.398 176.036 102.846C176.219 95.9311 172.401 88.304 167.536 83.5229C162.108 78.1872 154.583 74.383 147.112 73.0265C132.783 70.2673 119.331 74.292 107.561 82.5669C102.89 85.8509 98.4402 89.7249 93.4633 92.5147C86.2104 96.5691 78.0296 98.6711 69.7207 98.6144C60.5787 98.5979 51.6211 96.0426 43.8459 91.2339C36.9433 87.0032 28.7693 78.1157 22.8403 72.1794L0 49.2965C6.61694 42.4552 13.5003 35.7425 20.2203 29.0038C34.9746 14.2077 44.6661 1.64932 67.2974 0.101176Z"/></g></g></svg>';
   const SPECS = [[350, 158, 55, 0], [1159, 197, 55.6, 7], [160, 118, 34.3, 23], [950, 352, 40.4, 41], [1317, 335, 28.9, 57], [108, 402, 29, -27]];
   // same grain as the Home and About flowers, so the petals match the brand colour everywhere
   field.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute"><filter id="fgrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .32 0" result="d"/><feComposite in="d" in2="SourceAlpha" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter></svg>');
