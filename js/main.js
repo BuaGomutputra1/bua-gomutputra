@@ -258,17 +258,17 @@ if (sheet && firstTile) {
 
 // Cursor trail: tiny light-cyan petals drop behind the mouse and fade (mouse only, off for reduced motion)
 if (matchMedia('(hover: hover)').matches && !reduce) {
-  const petal = '<svg viewBox="0 0 108 136"><filter id="tg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .28 0"/><feComposite in2="SourceAlpha" operator="in" result="n"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="n"/></feMerge></filter><path fill="#C4F4FF" filter="url(#tg)" d="M53.92 0L78.64 24.87C85.53 31.77 95.15 40.48 100.04 48.56C105.12 56.9 107.79 66.48 107.75 76.24C107.75 95.6 99.93 106.57 87.05 119.51C76.57 106.2 65.65 94.19 54.08 81.89C49.85 86.4 43.97 93.4 39.67 97.36C12.93 122.06 47.2 135.72 69.83 135.47C36.01 136.21 -0.12 109.84 0 76.17C-0.01 66.63 2.54 57.27 7.38 49.06C12.44 40.46 22.52 31.4 29.78 24.15L53.92 0Z"/></svg>';
+  const petal = '<svg viewBox="-11 0 22 31"><path fill="#C4F4FF" d="M0 0C2.2 8.5 10.5 13.5 10.5 22.5C10.5 26.5 8.4 29 5.6 30.4C5.4 26.4 3.2 23.6 0 22.2C-3.2 23.6-5.4 26.4-5.6 30.4C-8.4 29-10.5 26.5-10.5 22.5C-10.5 13.5-2.2 8.5 0 0Z"/></svg>';
   let lx = null, ly = null, live = 0;
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     if (lx === null) { lx = e.clientX; ly = e.clientY; return; }
     const dx = e.clientX - lx, dy = e.clientY - ly;
     if (Math.hypot(dx, dy) < 18 || live > 10) return;
-    // centred on the body of the petal cursor (tip is the click point, body sits ~12px below it)
+    // centred on the body of the petal arrow (tip is the click point, body sits ~12px right and below it)
     const t = document.createElement('div'); t.className = 'trail'; t.innerHTML = petal;
-    t.style.left = (e.clientX + 9 - 4) + 'px'; t.style.top = (e.clientY + 9 - 5) + 'px';
-    t.style.rotate = (-45 + Math.random() * 12 - 6) + 'deg';
+    t.style.left = (e.clientX + 12 - 4) + 'px'; t.style.top = (e.clientY + 13 - 5) + 'px';
+    t.style.rotate = (-38 + Math.random() * 12 - 6) + 'deg';
     document.body.appendChild(t); live++;
     t.addEventListener('animationend', () => { t.remove(); live--; });
     lx = e.clientX; ly = e.clientY;
