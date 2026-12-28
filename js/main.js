@@ -749,3 +749,84 @@ if (jtf) {
   b.addEventListener('click',()=>{const n=root.dataset.mode!=='night';n?root.dataset.mode='night':delete root.dataset.mode;try{localStorage.setItem('mode',n?'night':'day')}catch(e){}sync();dispatchEvent(new Event('modechange'))});
   nav.appendChild(b);sync();
 })();
+
+// Ember: the walkthrough plays while it is on screen, with a pause button (starts paused for reduced motion)
+const emFilm = document.querySelector('.em-film');
+if (emFilm) {
+  const v = emFilm.querySelector('video'), b = emFilm.querySelector('button');
+  let want = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label = () => { b.textContent = want ? 'Pause' : 'Play'; };
+  label();
+  b.addEventListener('click', () => { want = !want; label(); want ? v.play().catch(() => {}) : v.pause(); });
+  new IntersectionObserver(([e]) => { e.isIntersecting && want ? v.play().catch(() => {}) : v.pause(); }, { threshold: .25 }).observe(v);
+}
+// Ember: drag between the Figma frame and the live site, one tab per moment
+const emCmp = document.querySelector('.em-cmp');
+if (emCmp) {
+  const stage = emCmp.querySelector('.em-stage'), range = stage.querySelector('input'), tabs = [...emCmp.querySelectorAll('[role=tab]')];
+  range.addEventListener('input', () => stage.style.setProperty('--x', range.value + '%'));
+  const pick = t => {
+    tabs.forEach(o => { o.setAttribute('aria-selected', o === t); o.tabIndex = o === t ? 0 : -1; });
+    stage.setAttribute('aria-labelledby', t.id);
+    const a = stage.querySelector('.em-a'), b = stage.querySelector('.em-b');
+    a.src = `images/ember/figma-${t.dataset.k}.jpg`; a.alt = t.dataset.alt + ', Figma frame';
+    b.src = `images/ember/live-${t.dataset.k}.jpg`; b.alt = t.dataset.alt + ', live site';
+    emCmp.querySelector('.em-cap').textContent = t.dataset.cap;
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus();
+    });
+  });
+}
+// Ember: a small working model of the site's scroll math. Same formulas as Ember's spiral.js, with plain cards.
+const emRig = document.querySelector('.em-motion');
+if (emRig) {
+  const cv = emRig.querySelector('canvas'), ctx = cv.getContext('2d'), scrub = emRig.querySelector('input');
+  const out = k => emRig.querySelector(`[data-r="${k}"]`);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+  const kernels = ['01', '04', '06', '08', '11', '12'].map(k => { const im = new Image(); im.onload = () => draw(); im.src = `images/ember/popcorn/${k}.png`; return im; });
+  const draw = () => {
+    const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    if (!W) return;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const p = scrub.value / 100, spin = ease(clamp(p / .6)), tt = ease(clamp((p - .6) / .4)), narrow = W < 520, cx = W / 2, cy = H / 2;
+    out('p').textContent = p.toFixed(2); out('spin').textContent = spin.toFixed(2); out('tt').textContent = tt.toFixed(2);
+    // the film: a helix sampled as short strips, far side first
+    const Rr = Math.min(W * .24, 230), bw = H * .1, n = 300, k = 3.2 * Math.PI * 2, phase = spin * Math.PI * 2 * 1.33, pts = [];
+    for (let i = 0; i <= n; i++) {
+      const u = i / n, th = -u * k + phase, z = Math.sin(th) * Rr, sc = 1400 / (1400 - z), y = (u - .5) * H * 1.7;
+      pts.push({ x: cx + Math.cos(th) * Rr * sc, t: cy + (y - bw / 2) * sc, b: cy + (y + bw / 2) * sc, f: Math.sin(th) });
+    }
+    const quad = (a, b, f0, f1, s) => { ctx.fillStyle = s; ctx.beginPath(); ctx.moveTo(a.x, lerp(a.t, a.b, f0)); ctx.lineTo(b.x, lerp(b.t, b.b, f0)); ctx.lineTo(b.x, lerp(b.t, b.b, f1)); ctx.lineTo(a.x, lerp(a.t, a.b, f1)); ctx.fill(); };
+    for (const front of [false, true]) for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[i + 1]; if ((a.f + b.f > 0) !== front) continue;
+      const v = (1 - tt) * (front ? 1 : .5);
+      quad(a, b, 0, 1, `rgb(255 200 160 / ${.12 * v})`);
+      if (i % 3 === 0) { quad(a, b, .06, .16, `rgb(255 255 255 / ${.4 * v})`); quad(a, b, .84, .94, `rgb(255 255 255 / ${.4 * v})`); }
+    }
+    // six cards: helix position, blended into a grid position
+    const cols = narrow ? 2 : 3, rows = 6 / cols, R = W * .34, gw = Math.min(W * .84 / cols, H * .8 / rows * 1.5), gh = gw / 1.5;
+    kernels.map((im, rank) => {
+      const t = .12 + spin * 1.33 - rank * .19, phi = t * Math.PI * 2, c = Math.sin(phi), s = Math.cos(phi);
+      const show = clamp(t * 8) * clamp((1.15 - t) * 6), sc = lerp(lerp(.62, 1, (c + 1) / 2), 1, tt);
+      return { im, rank, c, a: lerp((c > 0 ? lerp(.5, 1, c) : lerp(.5, .12, -c)) * show, 1, tt),
+        x: cx + lerp(s * R, (rank % cols - (cols - 1) / 2) * gw, tt), y: cy + lerp(H * .2 - t * H * .5, (Math.floor(rank / cols) - (rows - 1) / 2) * gh, tt),
+        w: lerp(W * (narrow ? .4 : .27), gw * .88, tt) * sc, sq: lerp(1 - .15 * Math.abs(s), 1, tt) };
+    }).sort((a, b) => a.c - b.c).forEach(o => {
+      const w = o.w * o.sq, h = o.w * .58, x = o.x - w / 2, y = o.y - h / 2;
+      ctx.globalAlpha = o.a;
+      ctx.fillStyle = 'oklch(23% 0.02 40)'; ctx.strokeStyle = 'oklch(71% 0.19 45 / .6)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(x, y, w, h, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'oklch(32% 0.03 40)'; ctx.beginPath(); ctx.roundRect(x + 6, y + 6, w - 12, h * .66, 4); ctx.fill();
+      ctx.fillStyle = 'rgb(255 255 255 / .3)'; ctx.fillRect(x + 10, y + h * .8, w * .5, 4);
+      const q = o.w * .24; if (o.im.naturalWidth) ctx.drawImage(o.im, x - q * .4, y - q * .4, q, q * o.im.naturalHeight / o.im.naturalWidth);
+      ctx.fillStyle = '#1b1210'; ctx.font = `700 ${Math.max(11, q * .36)}px Geist, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(o.rank + 1, x + q * .1, y + q * .06);
+      ctx.globalAlpha = 1;
+    });
+  };
+  scrub.addEventListener('input', draw);
+  new ResizeObserver(draw).observe(cv);
+}

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember · Bua Gomutputra</title>
+<meta name="description" content="Ember: a full-stack data site (MySQL, PHP, JavaScript) that asks whether a viral movie trailer sells tickets. Design and front end by Bua Gomutputra, on a team of five.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Bua Gomutputra"><meta property="og:url" content="https://nalinrampai.com/ember.html">
+<meta property="og:title" content="Ember · Bua Gomutputra"><meta property="og:description" content="Ember: a full-stack data site (MySQL, PHP, JavaScript) that asks whether a viral movie trailer sells tickets. Design and front end by Bua Gomutputra, on a team of five.">
+<meta property="og:image" content="https://nalinrampai.com/images/share/ember.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;700&family=Goudy+Bookletter+1911&family=Hubot+Sans:wdth,wght@75,700&family=Science+Gothic:wght@600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("mode")==="night")document.documentElement.dataset.mode="night"}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=1798475804">
+</head>
+<body class="theme-ember cs2">
+<div class="sheet">
+<nav class="nav">
+  <a class="name" href="index.html">Bua Gomutputra</a>
+  <button class="menu-btn" aria-label="Open menu">Menu</button>
+  <div class="links"><a href="index.html#work" class="on">Work</a><a href="about.html">About</a><a href="archive.html">Studio</a><a href="resume.pdf" target="_blank">Resume ↗</a></div>
+</nav>
+
+<div class="cs-wrap">
+  <aside class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#overview"><span>01</span>Ember</a></li>
+      <li><a href="#question"><span>02</span>The question</a></li>
+      <li><a href="#stack"><span>03</span>The stack</a></li>
+      <li><a href="#mark"><span>04</span>The mark</a></li>
+      <li><a href="#storyboard"><span>05</span>Storyboard</a></li>
+      <li><a href="#screen"><span>06</span>Front end</a></li>
+      <li><a href="#testing"><span>07</span>Testing</a></li>
+      <li><a href="#answer"><span>08</span>The answer</a></li>
+      <li><a href="#takeaways"><span>09</span>Takeaways</a></li>
+      <li><a href="#thanks"><span>10</span>More work</a></li>
+    </ol>
+  </aside>
+
+  <main class="cs-main">
+
+  <!-- 01 Overview -->
+  <header class="cs-landing" id="overview">
+    <p class="eyebrow">EMBER · ACAD 274 DESIGNING INTERACTIVE DATA SYSTEMS · TEAM PROJECT</p>
+    <h1>Ember</h1>
+    <p class="lede"><em>Does a viral trailer sell tickets?</em></p>
+    <p class="lede-more">Ember is a full-stack data site that matches YouTube trailer stats with box office results. It’s built with MySQL, PHP and JavaScript. I designed it and worked on the front end.</p>
+    <div class="em-film">
+      <video src="images/ember/walkthrough.mp4" poster="images/ember/poster.jpg" muted loop playsinline preload="metadata" width="1440" height="900" aria-label="Ember in use: popcorn fills a box as the site loads, trailers spiral down a film reel into a grid, then a guess in Hit or Flop"></video>
+      <button class="em-pause" type="button">Pause</button>
+    </div>
+    <p class="em-live"><a href="https://mfcarlin.webdev.iyaserver.com/acad274/matthew-copy/ember-website/index.html" target="_blank" rel="noopener">Try the live site ↗</a></p>
+    <dl class="facts">
+      <div><dt>ROLE</dt><dd>Design &amp; front end</dd></div>
+      <div><dt>TIMELINE</dt><dd>Nov – Dec 2026</dd></div>
+      <div><dt>TEAM</dt><dd>Team of 5</dd></div>
+      <div><dt>STACK</dt><dd>HTML · CSS · JavaScript · Canvas · SVG · PHP · JSON · MySQL · GitHub · Figma MCP · Claude Code</dd></div>
+    </dl>
+    <div class="mypart">
+      <h4>WHAT I DID</h4>
+      <ul>
+        <li>Refined the coded front end (HTML and CSS) in VS Code with Claude Code, in a shared GitHub repo</li>
+        <li>Added the scroll-driven spiral, from my own storyboard</li>
+        <li>Connected Figma to the build through Figma MCP, so layout changes started in the design file</li>
+        <li>Designed the identity, style guide, components and popcorn artwork</li>
+      </ul>
+    </div>
+    <p class="em-team">Made with <b>Matthew</b> (project lead, SQL, PHP, charts, Hit or Flop), <b>Jacqueline</b> (first front-end build), <b>Izzy</b> (database hosting, SQL and PHP fixes, filters) and <b>Alex</b> (user research and testing).</p>
+  </header>
+
+  <!-- 02 Question -->
+  <section class="blk" id="question">
+    <p class="lab">02 · THE QUESTION</p>
+    <h2>Everyone watched the trailer. Did anyone buy a ticket?</h2>
+    <div class="prose"><p>Trailers are easy to count: views, likes, comments. We matched YouTube trailers from 2017–18 to what 69 of those movies went on to earn, to see if the hype meant anything.</p><p>Ember is mostly for movie fans, not analysts. So my job was to make a database feel like a night at the movies.</p></div>
+  </section>
+
+  <!-- 03 Stack -->
+  <section class="blk" id="stack">
+    <p class="lab">03 · THE STACK</p>
+    <h2>From raw CSVs to a scrolling film reel</h2>
+    <div class="prose"><p>As a team, we built every layer. The charts are live: each one asks a PHP file for its data, the PHP runs the SQL, and the browser draws what comes back. My part was the design and the front end.</p></div>
+    <ol class="em-stack">
+      <li><h3>Data</h3><p>Three Kaggle datasets, cleaned to matching column names and formats: YouTube trending videos, box office from 2000 to 2024, and about 64,000 trailer comments.</p><span>CSV · SQL import</span></li>
+      <li><h3>Database</h3><p>Trailers and movies share no ID, so a bridge table matches them by title. Nine more queries run on top, including a log-scale regression written in SQL.</p><span>MySQL · phpMyAdmin</span></li>
+      <li><h3>Server</h3><p>PHP endpoints run the queries and return JSON for the charts, ranking, search and game.</p><span>PHP · JSON</span></li>
+      <li class="me"><h3>Front end</h3><p>The interface fetches that JSON and turns it into cards, a film reel, filters and search. If the server is down, the home page ranking falls back to a saved snapshot.</p><span>HTML · CSS · JavaScript</span></li>
+    </ol>
+    <p class="lab sub-lab">THE JOIN EVERYTHING DEPENDS ON</p>
+    <figure class="em-code"><pre tabindex="0" aria-label="SQL code"><code><b>CREATE TABLE</b> trailer_match <b>AS</b>
+<b>SELECT</b> t.video_id, b.movie_id,
+       <b>MAX</b>(<b>CAST</b>(t.views <b>AS UNSIGNED</b>)) <b>AS</b> views
+<b>FROM</b> Youtube_trending_dataset2USvideos t
+<b>JOIN</b> box_office_2000_2024 b
+  <b>ON</b> b.year <b>BETWEEN</b> 2017 <b>AND</b> 2019
+ <b>AND</b> <b>LOWER</b>(t.title) <b>LIKE</b> <b>CONCAT</b>('%', <b>LOWER</b>(b.title), '%')
+<b>WHERE</b> <b>LOWER</b>(t.title) <b>LIKE</b> '%trailer%'
+<b>GROUP BY</b> t.video_id, b.movie_id;</code></pre><figcaption>Shortened from the trailer_match query. When a trailer fits two movies, like Incredibles and Incredibles 2, a second pass keeps the longer title. That leaves 69 movies.</figcaption></figure>
+  </section>
+
+  <!-- 04 Mark -->
+  <section class="blk" id="mark">
+    <p class="lab">04 · THE MARK</p>
+    <h2>A flame that folds into an “e”</h2>
+    <div class="prose"><p>Ember explores what ignites attention and how long it lasts. The mark folds a flame into a lowercase “e”, a small spark with momentum.</p></div>
+    <div class="em-mark">
+      <figure><img src="images/ember/sketchbook.jpg" alt="Two sketchbook pages filled with ink drawings of flames, some of them circled" loading="lazy"><figcaption>Flames in the sketchbook.</figcaption></figure>
+      <div class="em-mark-side">
+        <figure><img src="images/ember/logo-rounds.jpg" alt="Four black vector versions of the flame logo" loading="lazy"><figcaption>Four versions, redrawn as vectors.</figcaption></figure>
+        <div class="em-final"><img src="images/ember/flame.svg" alt="Final Ember logo, an orange flame shaped like the letter e, fading to purple"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Storyboard -->
+  <section class="blk" id="storyboard">
+    <p class="lab">05 · STORYBOARD</p>
+    <h2>Planning the scroll before the screens</h2>
+    <div class="em-story">
+      <figure><img src="images/ember/storyboard.jpg" alt="Hand-drawn storyboard of the home page with six numbered steps and red notes" loading="lazy"></figure>
+      <div>
+        <p>I drew the home page as one long scroll, with notes in red for what moves and when.</p>
+        <ol class="em-steps">
+          <li><b>Load.</b> Popcorn fills a bucket to show the percentage.</li>
+          <li><b>Scroll.</b> The top trailers spiral up the page, with popcorn marking their rank.</li>
+          <li><b>Settle.</b> The cards come together like the YouTube home screen.</li>
+          <li><b>Explore.</b> Search and filter the real data.</li>
+          <li><b>Predict.</b> Test a trailer of your own. This one didn’t make the final site.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Front end -->
+  <section class="blk" id="screen">
+    <p class="lab">06 · FRONT END</p>
+    <h2>My Figma frames, then the code</h2>
+    <div class="prose"><p>A teammate coded the first version from my designs. I took that build into VS Code and used Claude Code to refine the HTML and CSS until it matched my frames, with Figma MCP linking the design file to the code. Drag to compare.</p></div>
+    <div class="em-cmp">
+      <div class="em-tabs" role="tablist" aria-label="Moments on the home page">
+        <button type="button" role="tab" id="emt-loading" aria-controls="em-stage" aria-selected="true" tabindex="0" data-k="loading" data-cap="A box of popcorn fills up as the page loads." data-alt="Popcorn loading screen">Loading</button>
+        <button type="button" role="tab" id="emt-hero" aria-controls="em-stage" aria-selected="false" tabindex="-1" data-k="hero" data-cap="You take a seat in the dark, facing the screen." data-alt="Opening screen in a movie theatre">Opening</button>
+        <button type="button" role="tab" id="emt-spiral" aria-controls="em-stage" aria-selected="false" tabindex="-1" data-k="spiral" data-cap="Scroll, and the top six trailers spiral down a strip of film." data-alt="Trailer cards spiralling down a film reel">The reel</button>
+        <button type="button" role="tab" id="emt-grid" aria-controls="em-stage" aria-selected="false" tabindex="-1" data-k="grid" data-cap="The cards settle into a grid you can sort, like the YouTube home page." data-alt="Six trailer cards in a grid">The grid</button>
+      </div>
+      <div class="em-stage" id="em-stage" role="tabpanel" aria-labelledby="emt-loading">
+        <img class="em-a" src="images/ember/figma-loading.jpg" alt="Popcorn loading screen, Figma frame"><img class="em-b" src="images/ember/live-loading.jpg" alt="Popcorn loading screen, live site">
+        <span class="em-tag l">Figma</span><span class="em-tag r">Live site</span><i class="em-bar" aria-hidden="true"></i>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the Figma frame with the live site">
+      </div>
+      <p class="figcap em-cap" aria-live="polite">A box of popcorn fills up as the page loads.</p>
+    </div>
+    <p class="lab sub-lab">HOW THE SCROLL WORKS</p>
+    <div class="prose"><p>The spiral isn’t a video, and it doesn’t use an animation library. One number, how far you’ve scrolled, drives everything. For the first 60% the cards ride a helix around a rod you can’t see. For the last 40% they ease into a grid. The film itself is drawn on a canvas, frame by frame. Scrub it.</p></div>
+    <div class="em-motion">
+      <div class="em-rig"><canvas aria-hidden="true"></canvas></div>
+      <label class="em-scrub"><span>Scroll</span><input type="range" min="0" max="100" value="38" aria-label="Scroll progress"></label>
+      <dl class="em-read"><div><dt>scroll</dt><dd data-r="p"></dd></div><div><dt>helix</dt><dd data-r="spin"></dd></div><div><dt>grid</dt><dd data-r="tt"></dd></div></dl>
+    </div>
+    <figure class="em-code"><pre tabindex="0" aria-label="JavaScript code"><code><b>const</b> spin = ease(clamp(p / 0.6));          <i>// first 60%: turn the helix</i>
+<b>const</b> tt   = ease(clamp((p - 0.6) / 0.4));  <i>// last 40%: settle into the grid</i>
+<b>const</b> phi  = (0.12 + spin * 1.33 - rank * 0.19) * Math.PI * 2;
+<b>const</b> x    = lerp(Math.cos(phi) * R, gridX, tt);</code></pre><figcaption>Shortened from spiral.js, written with Claude Code from my storyboard. If someone’s device asks for less motion, it skips straight to the grid.</figcaption></figure>
+    <p class="lab sub-lab">THE KIT</p>
+    <div class="em-kit">
+      <div class="em-pop"><img src="images/ember/popcorn/01.png" alt="" loading="lazy"><img src="images/ember/popcorn/04.png" alt="" loading="lazy"><img src="images/ember/popcorn/06.png" alt="" loading="lazy"><img src="images/ember/popcorn/08.png" alt="" loading="lazy"><img src="images/ember/popcorn/11.png" alt="" loading="lazy"><img src="images/ember/popcorn/12.png" alt="" loading="lazy"></div>
+      <div class="em-type"><span class="t1">Hubot Sans</span><span class="t2">Science Gothic</span><small>Bold, condensed titles, like a movie poster.</small></div>
+      <div class="em-pal" role="img" aria-label="Palette: black, deep purple, ember orange, brown and pale pink"><i style="background:#050505"></i><i style="background:#4300A5"></i><i style="background:#FF6A2B"></i><i style="background:#6B2F14"></i><i style="background:#FFE7DE"></i></div>
+    </div>
+    <p class="figcap">On the site, each rank gets its own piece of popcorn.</p>
+  </section>
+
+  <!-- 07 Testing -->
+  <section class="blk" id="testing">
+    <p class="lab">07 · TESTING</p>
+    <h2>The home page set the bar too high</h2>
+    <div class="prose"><p>“WOAH” was one tester’s reaction to the loading screen. But our top piece of feedback was that after an opening like that, the other pages felt flat.</p></div>
+    <table class="em-notes">
+      <thead><tr><th scope="col">What testers told us</th><th scope="col">What the team changed</th></tr></thead>
+      <tbody>
+        <tr><td>The other pages were wordy, with little to look at.</td><td>More visuals on the narrative and conclusions pages.</td></tr>
+        <tr><td>Views and box office were on separate charts, so they were hard to compare.</td><td>Both joined in one chart, with the conclusion written as a sentence.</td></tr>
+        <tr><td>The chart colours didn’t match the site.</td><td>A darker, more muted palette for the charts.</td></tr>
+        <tr><td>Trailer cards looked clickable, but weren’t.</td><td>Now they are.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 08 Answer -->
+  <section class="blk" id="answer">
+    <p class="lab">08 · THE ANSWER</p>
+    <h2>Hype gets attention. It doesn’t guarantee a hit.</h2>
+    <div class="em-ans">
+      <figure><img src="images/ember/scatter.jpg" alt="Scatter plot of trailer views against worldwide box office for 69 movies, with a gently rising trend line and widely spread dots" loading="lazy"><figcaption>Each dot is a movie, plotted from live SQL results.</figcaption></figure>
+      <dl>
+        <div><dt>10%</dt><dd>of the difference in box office is explained by trailer views (r = 0.31).</dd></div>
+        <div><dt>25%</dt><dd>or so is the best any single number did. Likes and comments beat views.</dd></div>
+        <div><dt>42 of 69</dt><dd>movies missed their trailer-based prediction by at least double, up or down.</dd></div>
+      </dl>
+    </div>
+    <p class="lab sub-lab">HIT OR FLOP</p>
+    <div class="prose"><p>The site lets people guess before it tells them. Watch a trailer, check its numbers, make the call. In final testing, many people called this the best part.</p></div>
+    <figure><img src="images/ember/hit-or-flop.jpg" alt="Hit or Flop showing Bohemian Rhapsody, guessed correctly as a hit with $903.7M worldwide, and the first question unlocked below" loading="lazy"><figcaption>One round of Hit or Flop. Each guess unlocks one of the three questions the site answers.</figcaption></figure>
+  </section>
+
+  <!-- 09 Takeaways -->
+  <section class="blk" id="takeaways">
+    <p class="lab">09 · TAKEAWAYS</p>
+    <h2>What I’m taking with me</h2>
+    <ol class="takeaways">
+      <li><b>Don’t hide the best part.</b>The first buttons on the page send people straight to the conclusions, and many never came back to scroll. I’d bring Hit or Flop much closer to the top.</li>
+      <li><b>Design the whole site, not just the opening.</b>The home page got the most attention, and testers felt the drop after it. Next time I’d plan every page to the same level from the start.</li>
+      <li><b>Draw it first, then build it with AI.</b>I couldn’t have coded this quality entirely by myself. Having the storyboard and frames meant I knew exactly what to ask Claude Code for, and when it wasn’t right yet.</li>
+    </ol>
+  </section>
+
+  <!-- 10 More work -->
+  <section class="blk more" id="thanks">
+    <p class="lab">10 · THANKS FOR READING :)</p>
+    <h2>More work</h2>
+    <div class="more-grid">
+      <div class="more-item">
+        <a class="slot more-card" href="buzztile.html"><img src="images/buzztile/field-wide.jpg" alt="BuzzTile" data-label="BuzzTile" style="object-position:40% 60%"><span class="tag"><b>BuzzTile</b> Prototype · 2025</span></a>
+        <div class="meta"><h3><a href="buzztile.html">BuzzTile</a></h3><span class="status">Prototype · 2025</span></div>
+        <p class="line">A honeycomb floor tile that turns footsteps into energy.</p>
+      </div>
+      <div class="more-item">
+        <a class="slot more-card" href="duolingo-poker.html"><img src="images/duolingo-poker/cover.jpg" alt="Duolingo Poker" data-label="Duolingo Poker"><span class="tag"><b>DuoPoker</b> Concept · 2026</span></a>
+        <div class="meta"><h3><a href="duolingo-poker.html">Duolingo Poker</a></h3><span class="status">Concept · 2026</span></div>
+        <p class="line">A beginner poker course, taught by Tony.</p>
+      </div>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+</div>
+
+<footer>
+  <div class="in">
+    <h2>See you around :)</h2>
+    <nav class="f-links" aria-label="Say hi"><a href="https://www.linkedin.com/in/nalinrampai-gom/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:gomutput@usc.edu?subject=Hi%20Bua">gomutput@usc.edu</a><a href="https://www.instagram.com/buaaarchive/" target="_blank" rel="noopener">Instagram ↗</a></nav>
+  </div>
+  <p class="upd">Last updated Nov 2026</p>
+</footer>
+<script src="js/main.js?v=1798475804"></script>
+</body>
+</html>
