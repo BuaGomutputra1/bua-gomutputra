@@ -97,7 +97,7 @@ textarea:focus-visible{outline:none}
 dialog :focus-visible{outline-color:oklch(.29 .006 70)}
 @media(max-width:1111px){.acts{position:static;flex-direction:row;justify-content:flex-end;padding:12px 16px 16px 112px;gap:8px;background:var(--bodyc)}.acts button{padding:8px 10px;font-size:14px}#openjar,#openjar:hover{left:12px;bottom:8px;padding:0;font-size:13px}#openjar canvas{width:76px}}
 @media(max-width:600px){:root{--edge:12px;--pad:16px}#openjar canvas{width:58px}.acts{padding-left:84px}}
-@media(pointer:coarse){#projects,#jarname{font-size:16px}}
+@media(pointer:coarse){#projects,#jarname{font-size:16px}} .kb .acts{position:relative;inset:auto} html{height:100%;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.sheet,.slip,.carriage,.k,.k.down,.k.lever{transition:none;translate:none}}
 
 #sea{padding:0;display:none;background:var(--wall)} #sea[open]{display:block} #sea canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -341,7 +341,7 @@ function fit(){$('mirror').textContent=(text.value||text.placeholder)+'\u200b';
 let tall=0;
 // the sheet stands a little above the words and climbs one line at a time
 function feed(){const cell=text.parentElement,h=cell.offsetHeight,by=h-tall,room=document.body.clientHeight<560?44:innerWidth<600?96:132;
-  root.style.setProperty('--top',Math.max(-8,$('deck').offsetTop-h-36-room).toFixed(0)+'px');
+  const up=$('deck').offsetTop-h-36-room;root.style.setProperty('--top',(up<(document.body.classList.contains('kb')?60:-8)?-8:up).toFixed(0)+'px');
   if(tall&&by&&!busy&&!calm.matches)cell.animate([{transform:`translateY(${clamp(by,-120,120)}px)`},{transform:'none'}],{duration:500,easing:'cubic-bezier(.3,1.15,.4,1)'});
   if(tall&&by>0&&!busy)turn();tall=h}
 function fresh(said){$('today').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}).toLowerCase();
@@ -666,8 +666,13 @@ const LIGHT=34,FAINT=13;
 function papers(){root.style.setProperty('--light',tile(LIGHT).url);root.style.setProperty('--faint',tile(FAINT).url)}
 $('lamp').addEventListener('click',papers);papers();
 const vv=window.visualViewport;
-if(vv&&matchMedia('(pointer:coarse)').matches){const settle=()=>{const up=innerHeight-vv.height>120&&vv.scale<1.05;document.body.style.height=up?vv.height+'px':'';if(up)scrollTo(0,0);fit()};
-  vv.addEventListener('resize',settle);vv.addEventListener('scroll',()=>{if(document.body.style.height&&scrollY)scrollTo(0,0)})}
+if(vv&&matchMedia('(pointer:coarse)').matches){const tallest={};
+  // some phones shrink the page for the keyboard, others cover it; either way the visible part gets much shorter
+  const settle=()=>{const w=innerWidth;tallest[w]=Math.max(tallest[w]||0,innerHeight,vv.height);const up=document.activeElement===text&&tallest[w]-vv.height>160&&vv.scale<1.05;const m=$('machine');document.body.style.height=up?vv.height+'px':'';document.body.classList.toggle('kb',up);
+  m.style.marginBottom=up?-(m.getBoundingClientRect().bottom-keys.KeyQ.getBoundingClientRect().top+18)+'px':'';   // the phone's keyboard takes the place of the drawn one
+  root.style.setProperty('--mh',$('deck').offsetHeight+'px');pin();fit()},
+  pin=()=>{scrollTo(0,0);document.body.style.top=document.body.classList.contains('kb')?Math.max(0,vv.pageTop)+'px':''};   // Safari slides the page up under the keyboard: follow it
+  vv.addEventListener('resize',settle);vv.addEventListener('scroll',pin);addEventListener('resize',settle);settle()}
 text.value=get(':draft','');controls();fill();fresh();text.focus();
 </script>
 </body>
