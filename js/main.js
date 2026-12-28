@@ -265,9 +265,9 @@ if (matchMedia('(hover: hover)').matches && !reduce) {
     if (lx === null) { lx = e.clientX; ly = e.clientY; return; }
     const dx = e.clientX - lx, dy = e.clientY - ly;
     if (Math.hypot(dx, dy) < 18 || live > 10) return;
-    // centred on the body of the petal arrow (tip is the click point, body sits ~12px right and below it)
+    // centred on the body of the petal arrow (tip is the click point, body sits ~10px right and below it)
     const t = document.createElement('div'); t.className = 'trail'; t.innerHTML = petal;
-    t.style.left = (e.clientX + 12 - 4) + 'px'; t.style.top = (e.clientY + 13 - 5) + 'px';
+    t.style.left = (e.clientX + 10 - 4) + 'px'; t.style.top = (e.clientY + 11 - 5) + 'px';
     t.style.rotate = (-38 + Math.random() * 12 - 6) + 'deg';
     document.body.appendChild(t); live++;
     t.addEventListener('animationend', () => { t.remove(); live--; });
