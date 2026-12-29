@@ -56,6 +56,7 @@ button:focus-visible{outline:3px solid oklch(.5 .12 262);outline-offset:-6px;bor
 #foot.on{opacity:1;visibility:visible}
 #foot p{font:var(--hand);font-size:clamp(25px,6.7vw,32px);line-height:1.3;text-align:center}
 #foot #hint,#foot #count{font:var(--hand);font-size:19px;transition:opacity .5s}#foot #hint.done{opacity:0}
+#foot #hint{order:1}#foot .by{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(16px + env(safe-area-inset-bottom))}
 #foot .row{display:flex;gap:14px;width:min(100vw - 48px,380px)}
 #pass,#again{pointer-events:auto;flex:1 1 0;min-width:0;min-height:54px;padding:8px 10px;border:1.5px solid rgb(33 44 84/.6);border-radius:17px;font-size:18px;font-weight:600;color:var(--ink);background:oklch(.85 .145 88)}#again{background:var(--cream)}
 #bar{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;pointer-events:none}#bar button{pointer-events:auto}
@@ -86,7 +87,7 @@ button:focus-visible{outline:3px solid oklch(.5 .12 262);outline-offset:-6px;bor
  #end{text-align:left;left:7vw;right:auto;width:41vw;top:24dvh}
  #end h1{font-size:min(6.2vw,14dvh)}#end .love{font-size:min(2.8vw,6.6dvh,38px)}
  #gate{padding:max(15dvh,60px) 6vw 0;align-items:flex-start;text-align:left}#gate b,#gate b.long{font-size:min(9vw,15dvh)}#gate .ask{width:min(400px,44vw)}
- #foot{left:7vw;right:auto;align-items:flex-start;bottom:7dvh}#foot p{text-align:left}#foot .row{width:min(37vw,380px)}
+ #foot{left:7vw;right:auto;align-items:flex-start;bottom:7dvh}#foot .by{left:7vw;transform:none;margin-left:-8px;bottom:5dvh}#foot p{text-align:left}#foot .row{width:min(30vw,380px)}
 }
 /* small phones */
 @media (max-aspect-ratio:1/1) and (max-height:700px){
@@ -98,7 +99,7 @@ button:focus-visible{outline:3px solid oklch(.5 .12 262);outline-offset:-6px;bor
 @media (min-aspect-ratio:1/1) and (max-height:500px){
  #gate{padding-top:46px}#gate b,#gate b.long{font-size:min(56px,15dvh)}#gate span{font-size:20px}#gate .ask{width:min(300px,38vw);margin-top:8px}#gate .open{margin-top:10px;min-height:44px;padding:6px 24px}
  #end{top:40px}#end h1{font-size:min(5.6vw,42px)}#end .love{font-size:20px}
- #foot{bottom:14px;gap:9px}#foot p{font-size:21px}#foot #hint{display:none}#pass,#again{min-height:44px;font-size:16px}
+ #foot{bottom:14px;gap:9px}#foot .by{position:static}#foot .row{width:37vw}#foot p{font-size:21px}#foot #hint{display:none}#pass,#again{min-height:44px;font-size:16px}
  #give{margin-top:8px;padding:8px 18px;width:min(620px,100vw - 32px)}#give form{gap:7px}
 }
 @media (prefers-reduced-motion:reduce){.crayon::after{animation-duration:.01s!important;animation-delay:0s!important}#end>*{transform:none;transition-duration:.3s}}
@@ -124,9 +125,9 @@ button:focus-visible{outline:3px solid oklch(.5 .12 262);outline-offset:-6px;bor
 <div class="apps two_"><button type="button" id="gcopy">Copy link</button><button type="button" id="gmore">More apps</button></div>
 <input id="glink" readonly hidden aria-label="Your link"><p id="gtip" role="status"></p><p class="fine">Cities are optional. I save them to see where the lights travel, never the names.</p></form>
 </dialog>
-<script src="places.js?v=1798610000"></script>
-<script src="story.js?v=1798610000"></script>
-<script src="count.js?v=1798610000"></script>
-<script src="give.js?v=1798610000"></script>
+<script src="places.js?v=1798640000"></script>
+<script src="story.js?v=1798640000"></script>
+<script src="count.js?v=1798640000"></script>
+<script src="give.js?v=1798640000"></script>
 </body>
 </html>

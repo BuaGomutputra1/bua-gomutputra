@@ -59,7 +59,7 @@ function way(k,tau){const w=WAY[k];
  return[1,2].map(j=>{const m0=same(a,b)||same(p,a)?0:(b[j]-p[j])/(b[0]-p[0]||1)*h,m1=same(a,b)||same(b,r)?0:(r[j]-a[j])/(r[0]-a[0]||1)*h,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*a[j]+(u3-2*u2+u)*m0+(-2*u3+3*u2)*b[j]+(u3-u2)*m1})}
 
 /* ---------- the words: one long wish, a piece of it in each place ---------- */
-const WISH={taipei:['Taipei','something bright,'],bangkok:['Bangkok','a fun ride,'],mumbai:['Mumbai','big adventures,'],dubai:['Dubai','even bigger dreams,'],london:['London','friends for rainy days,'],rio:['Rio de Janeiro','a reason to jump,'],newyork:['New York','a crowd cheering you on,'],la:['Los Angeles',"and a good night's sleep."]};
+const WISH={taipei:['Taipei','something bright,'],bangkok:['Bangkok','a fun ride,'],mumbai:['Mumbai','big adventures,'],dubai:['Dubai','even bigger dreams,'],london:['London','friends for rainy days,'],rio:['Rio de Janeiro','dancing for no reason,'],newyork:['New York','a crowd cheering you on,'],la:['Los Angeles',"and a good night's sleep."]};
 function caption(t){
  if(q.has('share'))return null;
  const L=[[T.start[0]-.5,T.start[1]+.3,NAME?`${NAME}, for 2027 I wish you...`:'For 2027, I wish you...','',1],
@@ -251,8 +251,8 @@ const DUBAI={key:.25,far(b){stars([[-330,-600,8],[-190,-700,7],[330,-640,8],[250
 /* ---------- Rio: everyone in white, jumping the waves ---------- */
 const RIOJ=[.55,1.05,1.55,2.05];
 const RIO={key:.25,far(b){stars([[-330,-560,8],[-60,-660,7],[260,-600,8],[-600,-600,8],[620,-560,8],[860,-640,7],[-880,-500,7]]);
-  F(`M${b.l} 60 C-900 -60 -760 -120 -640 -60 C-560 -260 -470 -330 -400 -340 C-300 -330 -260 -140 -150 -70 C-90 -50 -40 -30 20 10 L20 60Z`,'teal',62,{shade:[['M-400 -340 C-300 -330 -260 -140 -150 -70 L-140 60 H-330Z','blue',62]]});
-  F('M-418 -340 L-412 -430 H-466 V-450 H-412 Q-414 -482 -400 -484 Q-386 -482 -388 -450 H-334 V-430 H-388 L-382 -340Z','snow',84);
+  at(land?100:0,0,()=>{F(`M${b.l-200} 60 C-900 -60 -760 -120 -640 -60 C-560 -260 -470 -330 -400 -340 C-300 -330 -260 -140 -150 -70 C-90 -50 -40 -30 20 10 L20 60Z`,'teal',62,{shade:[['M-400 -340 C-300 -330 -260 -140 -150 -70 L-140 60 H-330Z','blue',62]]});
+  F('M-418 -340 L-412 -430 H-466 V-450 H-412 Q-414 -482 -400 -484 Q-386 -482 -388 -450 H-334 V-430 H-388 L-382 -340Z','snow',84)});
   F('M70 60 C100 -160 170 -330 260 -340 C360 -330 400 -120 440 60Z','green',66,{shade:[['M260 -340 C360 -330 400 -120 440 60 H300Z','leaf',66]]});F(`M400 60 C470 -70 560 -110 660 -60 C780 -130 900 -90 ${b.r} 60Z`,'teal',62);Ln('M260 -336 Q470 -230 660 -60',2.4);at(420,-246,()=>F('M-24 0 H24 V30 H-24Z M0 0 V-14','coral',10))},
  still:{back:[b=>hatchGround(b,52,'sea','blue',2,240),b=>{F(`M${b.l} 372 Q-400 340 -100 372 T500 366 T${b.r} 376 V${b.b} H${b.l}Z`,'tan',4,{shade:[[`M${b.l} 480 Q0 430 ${b.r} 490 V${b.b} H${b.l}Z`,'yellow',4]]});for(let i=0;i<10;i++)flower(mix(b.l,b.r,rnd(i+61)),440+Math.round(rnd(i+9)*120),i%2?'pink':'coral',13)}]},
  mid(b,lt){still('back');swell(b,96,3);
@@ -468,7 +468,7 @@ const YOU={top:'yellow',skin:'skin2',style:'short'},KIDS=1.55,BACKS=1.25,RB=820;
 const partyHat=k=>{F('M-20 -154 L0 -208 L20 -154 Q0 -146 -20 -154Z',k,70,{line:2.4});F(oval(0,-209,8),'yellow',20,{line:2})};
 const pic=(l,t,r,b,s,f)=>{const e=document.createElement('canvas'),z=s*D;e.width=Math.ceil((r-l)*z);e.height=Math.ceil((b-t)*z);const g=e.getContext('2d');g.setTransform(z,0,0,z,-l*z,-t*z);const o=[c,color,v,T0];c=g;color=true;f();[c,color,v,T0]=o;return{e,l,t,w:r-l,h:b-t}};
 const put=(p,x,y,s=1,r=0,sy=s)=>{c.save();c.translate(x,y);if(r)c.rotate(r);c.scale(s,sy);c.drawImage(p.e,p.l,p.t,p.w,p.h);c.restore()};
-function planFinale(){const a=end.getBoundingClientRect(),b=foot.getBoundingClientRect(),low=land?H*.84:b.top-6,high=land?H*.06:a.bottom+4,u=land?Math.min(W*.56/900,H/1080):Math.min(W/900,Math.max(150,low-high)/560),X=land?W*.72:W/2,Y=low-(land?0:34*u),F_=FIN={u,X,Y,high,low,todo:[],kids:[],you:[],lan:[],bg:null};
+function planFinale(){const a=end.getBoundingClientRect(),flat=land&&H<=500;foot.style.top=flat?'':a.bottom+Math.max(12,Math.min(H*.032,34))+'px';foot.style.bottom=flat?'':'auto';const b=$('#foot .row').getBoundingClientRect(),low=land?H*.84:H-64,high=land?H*.06:b.bottom+4,Y=land?low:H*.84,u=land?Math.min(W*.56/900,H/1080):Math.min(W/900,Math.max(150,Y-high)/520),X=land?W*.72:W/2,F_=FIN={u,X,Y,high,low,todo:[],kids:[],you:[],lan:[],bg:null};
  const add=f=>F_.todo.push(f);
  add(()=>{const e=document.createElement('canvas');e.width=cv.width;e.height=cv.height;F_.bg=e;F_.g=e.getContext('2d');F_.g.setTransform(D,0,0,D,0,0);into(F_.g,()=>{c.fillStyle='oklch(.32 .09 285)';c.fillRect(0,0,W,H);c.save();c.scale(S,S);c.fillStyle=pat('night2',24);c.fillRect(0,0,W/S,H/S);c.restore();c.save();c.translate(X,Y);c.scale(u,u);halo(0,-90,1050,.7,60);for(let i=0;i<34;i++){const x=(rnd(i*3+1)*W-X)/u,y=(rnd(i*7+2)*(Y-40*u)-Y)/u,py=Y+y*u,px_=X+x*u;if(land?px_<W*.5&&py>H*.16&&py<H*.9:py<Y-(Y-high)/1.24+20)continue;star5(x,y,5+rnd(i)*4,'yellow')}c.restore()})});
  add(()=>into(F_.g,()=>{c.save();c.translate(X,Y+RB*u);c.scale(u,u);ball(RB);c.restore()}));
