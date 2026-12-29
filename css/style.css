@@ -1246,12 +1246,27 @@ footer .cols a:hover{color:#fff}
   .jt-grid{grid-template-columns:repeat(5,1fr);gap:4px}.jt-grid li.wide{grid-column:span 5}
 }
 
-/* Coming-soon tile (Fruit): not a link, hover says it's being built */
-.slot.soon img{transition:filter .4s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.slot.soon:hover img{filter:blur(1.5px) brightness(.85)}
-.soon-badge{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;padding:6px 11px;border-radius:6px;background:var(--ink);color:#F3EFC8;font-family:var(--mono);font-size-adjust:.5;font-size:13px;letter-spacing:.02em;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
-.slot.soon:hover .soon-badge{opacity:1;transform:none}
-@media (hover:none){.soon-badge{opacity:1;transform:none;left:auto;top:auto;right:8px;bottom:8px;translate:none;font-size:11px;padding:4px 8px}}
+/* Fruit: a small tile, not a link. Hover, focus or tap says what it is */
+.slot.soon{background:#1E152A}
+.slot.soon img{object-position:center 42%;transition:filter .3s ease}
+.soon-line{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:12px 20px;font-size:max(12px,min(1.11vw,16px));line-height:1.4;text-align:center;text-wrap:balance;color:#F3EFC8;opacity:0;transition:opacity .25s}
+.slot.soon .kind{transition:opacity .2s}
+.slot.soon:focus-visible{outline:2px solid var(--blue-text);outline-offset:3px}
+@media (min-width:761px){
+  .slot.soon:is(:hover,:focus) img{filter:blur(6px) brightness(.35)}
+  .slot.soon:is(:hover,:focus) .soon-line{opacity:1}
+  .slot.soon:is(:hover,:focus) .kind{opacity:0}
+}
+@media (min-width:761px) and (max-width:1100px){.slot.soon img{object-position:center 12%}.slot.soon .kind{top:6px;right:6px;font-size:11px;padding:4px 8px}}
+/* phones have no hover, so the line sits beside the logo, and Fruit comes last */
+@media (max-width:760px){
+  .slot.soon{order:3;display:grid;grid-template-columns:132px 1fr;min-height:104px;aspect-ratio:auto!important}
+  .slot.soon img{position:absolute;left:0;top:0;width:132px;object-position:center}
+  .slot.soon .soon-line{position:static;grid-column:2;place-items:start;padding:40px 14px 14px 10px;font-size:14px;text-align:left;text-wrap:pretty;opacity:1}
+  .slot.soon .kind{left:142px;right:auto;top:10px}
+  .slot[data-slot="4"]{order:1}
+  .slot:is([data-slot="5"],[data-slot="6"]){order:2}
+}
 
 /* one-word project type, top-right of each home tile */
 .slot .kind{position:absolute;right:12px;top:12px;z-index:2;padding:5px 10px;border-radius:4px;background:var(--bg);font-family:var(--mono);font-size-adjust:.5;font-size:13px;line-height:1.2;color:var(--ink);pointer-events:none}
@@ -1632,7 +1647,6 @@ html[data-mode="night"] .about .og-lab{color:var(--muted)}
 html[data-mode="night"] .about :is(.og-txt,.intro p){color:var(--ink)}
 html[data-mode="night"] .about .intro p strong{color:var(--blue-text)}
 html[data-mode="night"] .home .slot .tag{background:oklch(22% 0.024 278 / .94)}
-html[data-mode="night"] .home .soon-badge{background:oklch(96% 0.012 200);color:oklch(18% 0.022 278)}
 /* name in Unbounded (wide, so a touch smaller than the Geist size) */
 .home .hero h1{font-family:"Unbounded",var(--font);font-weight:500;letter-spacing:-.025em;font-size:max(34px,min(4.7vw,68px))}
 /* hero: even rhythm between name, typed line and creds */
