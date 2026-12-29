@@ -5,8 +5,8 @@ const PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.ma
 let id='',sent=0,many=true;
 const pick=m=>{many=m;$('#gmany').setAttribute('aria-pressed',m);$('#gone').setAttribute('aria-pressed',!m);$('#gthem').hidden=m;$('#ghow').hidden=!m;tip.textContent='';raw.hidden=true};
 $('#gmany').onclick=()=>pick(true);$('#gone').onclick=()=>pick(false);
-const url=()=>{const p=new URLSearchParams({from:a.value.trim()});if(!many){p.set('to',b.value.trim());if(c_.value.trim())p.set('city',c_.value.trim())}p.set('z',ahead(zoneOf(d_.value)));p.set('n',CHAIN+1);id=Math.random().toString(36).slice(2,10);p.set('id',id);/* the ?wish makes chat apps fetch the new preview instead of one they saved earlier */return location.origin+location.pathname+'?wish#'+p.toString().replace(/\+/g,'%20')};
-const hello=()=>'Happy New Year! Wishing you a bright and happy 2027. Open this :)';
+const url=()=>{const p=new URLSearchParams({from:a.value.trim()});if(!many){p.set('to',b.value.trim());if(c_.value.trim())p.set('city',c_.value.trim())}p.set('z',ahead(zoneOf(d_.value)));p.set('n',CHAIN+1);id=Math.random().toString(36).slice(2,10);p.set('id',id);/* chat apps save a preview for each address, so every share gets its own (?id) and always shows the newest picture */return location.origin+location.pathname+'?'+id+'#'+p.toString().replace(/\+/g,'%20')};
+const hello=()=>`${many?'':b.value.trim()+', '}${a.value.trim()} sent you a little light for 2027.`;
 const ok=()=>{raw.hidden=true;for(const[f,t]of many?[[a,'Add your name first.']]:[[a,'Add your name first.'],[b,'Who is it for?']])if(!f.value.trim()){tip.textContent=t;f.focus();return false}return true};
 /* count it, then clear the friend's boxes so the next one is quick */
 const done=t=>{count({kind:'send',link:id,parent:ID,from:listed(d_.value)||HOME,to:many?'':listed(c_.value)});if(many){tip.textContent=t+' Try another app too?';document.activeElement?.blur();return}sent++;tip.textContent=t+(sent>1?` That's ${sent} lights from you.`:'')+" Who's next?";b.value=c_.value='';document.activeElement?.blur()};
