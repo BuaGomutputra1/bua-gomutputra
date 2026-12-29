@@ -70,9 +70,9 @@ const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.]/g,'').
 function zoneOf(place){const tries=[plain(place),...place.split(',').map(plain)];for(const t of tries)if(t)for(const[z,n]of PLACES)if(n.some(x=>plain(x)===t))return z;return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Bangkok'}
 /* minutes ahead of UTC on New Year's Eve */
 function ahead(z){const d=new Date(Date.UTC(2026,11,31,12)),p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(d))p[x.type]=+x.value;return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-d)/6e4)}
-/* "Your midnight in Paris comes 6 hours after mine." */
-function apart(place){const m=ahead('Asia/Bangkok')-ahead(zoneOf(place)),a=Math.abs(m),h=Math.floor(a/60),r=a%60,where=place?` in ${place}`:'';
- if(!m)return`Your midnight${where} is the same as mine.`;
- const s=r===30?(h===1?'an hour and a half':h?`${h} and a half hours`:'half an hour'):r?`${h} hour${h===1?'':'s'} and ${r} minutes`:h===1?'1 hour':`${h} hours`;return`Your midnight${where} comes ${s} ${m>0?'after':'before'} mine.`}
+/* "Your midnight in Paris comes 6 hours after Jo's." from: minutes ahead of UTC where the sender is */
+function apart(place,from,name){const m=from-ahead(zoneOf(place)),a=Math.abs(m),h=Math.floor(a/60),r=a%60,where=place?` in ${place}`:'';
+ if(!m)return`You and ${name} share the same midnight.`;
+ const s=r===30?(h===1?'an hour and a half':h?`${h} and a half hours`:'half an hour'):r?`${h?`${h} hour${h===1?'':'s'} and `:''}${r} minutes`:h===1?'1 hour':`${h} hours`;return`Your midnight${where} comes ${s} ${m>0?'after':'before'} ${name}'s.`}
 /* spell a listed city the usual way: "los angeles" becomes "Los Angeles" */
 const tidy=p=>{for(const[,n]of PLACES)for(const x of n)if(plain(x)===plain(p))return x;return p.replace(/^\p{Ll}/u,x=>x.toUpperCase())};

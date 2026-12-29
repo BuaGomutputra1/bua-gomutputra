@@ -3,12 +3,18 @@
    Easy things to change: STOPS (how long each place lasts), captions(), WAY (where the light goes), SOUND_FILES. */
 const $=s=>document.querySelector(s), cv=$('#c');
 const q=new URLSearchParams(location.search);
-let NAME=(q.get('to')||'').trim().slice(0,32), PLACE_='';
+/* A sent link looks like #from=Jo&to=Maya&city=Tokyo&z=420 (z: minutes ahead of UTC where Jo is).
+   The part after # never leaves the browser, so names are not sent to the server. */
+const link=new URLSearchParams(location.hash.slice(1)),ask_=n=>(link.get(n)??q.get(n)??'').trim();
+const FROM=ask_('from').slice(0,32),ZONE=/^-?\d{1,3}$/.test(ask_('z'))&&Math.abs(+ask_('z'))<=840?+ask_('z'):null;
+/* how many people have passed this light along so far */
+const CHAIN=/^\d{1,4}$/.test(ask_('n'))?+ask_('n'):FROM?1:0;
+let NAME=ask_('to').slice(0,32), PLACE_='';
 let CITY='';
 function who(name,place){NAME=name.trim().slice(0,32);PLACE_=place.trim()&&tidy(place.trim().slice(0,40));const p=plain(PLACE_);CITY='';
  /* friends in one of the story's own cities get a hello there */
  const own={taipei:['taipei'],bangkok:['bangkok','กรุงเทพ','กรุงเทพฯ'],london:['london'],newyork:['new york','new york city','nyc','brooklyn'],la:['los angeles','la','santa monica']};for(const c_ in own)if(own[c_].some(n=>plain(n)===p||plain(n)===plain(PLACE_.split(',')[0])))CITY=c_;
- $('#end h1').textContent=NAME?`Happy New Year, ${NAME}!`:'Happy New Year!';$('.when').textContent=apart(PLACE_)}
+ $('#end h1').textContent=NAME?`Happy New Year, ${NAME}!`:'Happy New Year!';const w=FROM&&ZONE!==null?apart(PLACE_,ZONE,FROM):'';$('.when').textContent=w;$('.when').hidden=!w}
 const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TAU=Math.PI*2, sin=Math.sin, cos=Math.cos;
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v, seg=(t,a,b)=>cl((t-a)/(b-a)), mix=(a,b,u)=>a+(b-a)*u;
@@ -42,10 +48,11 @@ function way(k,tau){const w=WAY[k];const x=T[k][1]-T[k][0],d=STOPS[K_.indexOf(k)
 
 
 function caption(t){const hi=(k,s)=>CITY===k?`Hi ${NAME||'you'}!`:s,a=(k,n,s)=>[T[k][0]-.2,T[k][1]+.1,n,hi(k,s)];
+ if(q.has('share'))return[0,99,'Midnight is looking for you','Someone sent you a little light.'];
  const L=[[.6,T.kiribati[1]+.1,'Kiribati','It all starts here, with the first midnight on Earth.'],a('taipei','Taipei','6 hours later, it goes up with the fireworks.'),
- [T.bangkok[0]-.2,T.catch+.2,'Bangkok',hi('bangkok',"1 hour later, it finds me.")],[T.catch+.5,T.bangkok[1]+.5,`Go find ${NAME||'my friend'}.`,''],
+ [T.bangkok[0]-.2,T.catch+.2,'Bangkok',hi('bangkok',`1 hour later, it picks up a wish${FROM?` from ${FROM}`:''}.`)],[T.catch+.5,T.bangkok[1]+.5,`Go find ${NAME||'my friend'}.`,''],
  a('london','London','7 hours later, it hops from umbrella to umbrella, looking for you.'),a('newyork','New York','5 hours later, a whole city counts down together.'),a('la','Los Angeles',"3 hours later, it's running out of midnights, and it still hasn't found you."),
- [T.window[0]+.1,T.glow-.1,'One more window',PLACE_?`In ${PLACE_}.`:''],[T.glow+.5,T.globe+.4,'Found you.','']];
+ [T.window[0]+.1,T.glow-.1,'One more window',PLACE_?`In ${PLACE_}.`:''],[T.glow+.5,T.globe+.4,'Found you.',CHAIN>1?`You're number ${(CHAIN+1).toLocaleString('en-US')} to catch this light.`:'']];
  return L.find(l=>t>=l[0]&&t<l[1])}
 
 
@@ -395,7 +402,11 @@ function startSong(){stopSong();songReady.then(()=>{if(!ac||!song||!on||frozen!=
 
 const cap=$('#cap'),end=$('#end'),foot=$('#foot'),gate=$('#gate'),mute=$('#mute');
 const nm=$('#nm'),pl=$('#pl'),title=()=>$('#gate b').textContent=nm.value.trim()?`For ${nm.value.trim()}`:'For you';
-nm.value=NAME;pl.value={la:'Los Angeles',newyork:'New York',nyc:'New York'}[(q.get('city')||'').toLowerCase()]||q.get('city')||'';nm.oninput=title;title();who(nm.value,pl.value);
+const city0=ask_('city');nm.value=NAME;pl.value={la:'Los Angeles',newyork:'New York',nyc:'New York'}[city0.toLowerCase()]||city0;
+/* someone sent this. If it was made for one friend there is nothing to fill in; a link for lots of friends asks each one's name */
+if(FROM){$('#gate span').textContent=`from ${FROM}`;if(NAME){$('#gate .ask').hidden=true;$('#gate').classList.add('sent')}$('#end p').textContent="Wherever you're celebrating tonight, I'm sending you a little light for the year ahead.";$('.love').textContent=`Love, ${FROM}`;$('#make').textContent=`Draw ${FROM} a card`}else $('.love').hidden=true;
+addEventListener('hashchange',()=>location.reload());
+nm.oninput=title;title();who(nm.value,pl.value);
 for(const[,n]of PLACES)for(const x of n){const o=document.createElement('option');o.value=x;$('#places').append(o)}
 function ui(t){const k=on?caption(t):null,id=k?k[2]:'';if(k&&id!==capKey){cap.children[0].textContent=k[2];cap.children[1].textContent=k[3]}capKey=id;
  cap.style.opacity=k?Math.min(seg(t,k[0],k[0]+.35),1-seg(t,k[1]-.3,k[1])):0;

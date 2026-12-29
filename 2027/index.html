@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Midnight is looking for you</title>
-<meta name="description" content="A small New Year story from Medbua.">
+<meta name="description" content="Someone sent you a little light.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f3ecdc">
 <meta property="og:title" content="Midnight is looking for you">
-<meta property="og:description" content="A small New Year story from Medbua.">
+<meta property="og:description" content="Someone sent you a little light.">
 <meta property="og:image" content="https://nalinrampai.com/2027/share.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,8 +48,12 @@ button:focus-visible{outline:3px solid oklch(.5 .12 262);outline-offset:-6px;bor
 #foot .row{display:flex;gap:10px}
 #again,#make{pointer-events:auto;min-height:46px;padding:8px 16px;border:1.5px solid rgb(33 44 84/.55);border-radius:15px;font-size:17px;background:oklch(.945 .022 88)}
 #mute{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));min-height:44px;padding:6px 12px;font-size:15px}
-#make{background:oklch(.85 .145 88)!important}
-#make:hover,#shut:hover,#undo:hover,#send:hover,#keep:hover,#again:hover,#mute:hover,#gate .open:hover{text-decoration:underline;text-underline-offset:5px}
+#pass{pointer-events:auto;min-height:50px;padding:8px 26px;border:1.5px solid rgb(33 44 84/.6);border-radius:16px;font-size:18px;font-weight:600;background:oklch(.85 .145 88)}
+#make{max-width:min(56vw,300px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#foot small{font-size:13px;margin-top:-10px}#foot #count{font-size:23px;margin-bottom:-6px}
+.by{pointer-events:auto;font-size:14px;color:inherit;padding:2px 8px;text-underline-offset:4px}
+#gate.sent .open{margin-top:auto}
+#make:hover,#pass:hover,#give .apps button:hover,#shut2:hover,#shut:hover,#undo:hover,#send:hover,#keep:hover,#again:hover,#mute:hover,#gate .open:hover{text-decoration:underline;text-underline-offset:5px}
 .still #end>*,.still #foot{transition:none}
 [hidden]{display:none!important}
 #card{--w:min(100vw - 32px,(100dvh - 268px)*.847,520px);position:fixed;inset:0;margin:0;border:0;width:100%;max-width:none;height:100dvh;max-height:none;padding:max(10px,env(safe-area-inset-top)) 0 max(8px,env(safe-area-inset-bottom));background:oklch(.945 .022 88);color:inherit;font-family:inherit;overflow:auto}
@@ -59,10 +63,23 @@ button:focus-visible{outline:3px solid oklch(.5 .12 262);outline-offset:-6px;bor
 #card h2{font-weight:600;font-size:21px}
 #shut,#undo{min-height:44px;padding:0 6px;font-size:16px}#undo:disabled{opacity:.6;cursor:default;text-decoration:none}
 #paper{position:static;height:auto;aspect-ratio:1000/1180;border:1px solid rgb(33 44 84/.3);border-radius:6px;touch-action:none;cursor:crosshair}
+#hold{aspect-ratio:1000/1180;border:1px solid rgb(33 44 84/.3);border-radius:6px}
 #box{display:flex}#box button{width:44px;height:50px;padding:0 9px;overflow:hidden}#box i{display:block;height:60px;transform:translateY(16px);transition:transform .15s;clip-path:polygon(36% 0,64% 0,100% 28%,100% 100%,0 100%,0 28%)}#box [aria-pressed=true] i{transform:translateY(2px)}
 #say{font:var(--hand);font-size:22px;line-height:1.7;color:inherit;min-height:46px;padding:6px 14px;border:1.5px solid rgb(33 44 84/.55);border-radius:15px;background:oklch(.975 .012 88)}#say::placeholder{color:oklch(.45 .04 262)}
 #card .go{display:flex;gap:10px}#send{flex:1}
 #send,#keep{min-height:48px;padding:0 14px;border:1.5px solid rgb(33 44 84/.55);border-radius:15px;font-size:17px}#send{font-weight:600;background:oklch(.85 .145 88)}
+#give{margin:auto;width:min(420px,100vw - 32px);max-height:calc(100dvh - 24px);overflow:auto;padding:16px 20px 14px;border:1.5px solid rgb(33 44 84/.45);border-radius:24px;background:oklch(.965 .016 88);color:inherit;font-family:inherit}
+#give::backdrop{background:oklch(.3 .055 262/.35)}
+#give form{display:flex;flex-direction:column;gap:12px}#give .top{display:flex;align-items:center;justify-content:space-between}
+#give h2{font-weight:600;font-size:21px}#shut2{min-height:44px;padding:0 6px;font-size:16px}
+#give .two{display:flex;gap:10px}#give .two label{flex:1;min-width:0}.fine{font-size:14px;line-height:1.4}
+#give label{font:var(--hand);font-size:20px}
+#give input{display:block;width:100%;min-height:48px;margin-top:2px;padding:4px 11px;font:var(--hand);font-size:23px;line-height:1.7;color:inherit;border:1.5px solid rgb(33 44 84/.55);border-radius:12px;background:oklch(.985 .01 88)}
+#give .pick{display:flex;border:1.5px solid rgb(33 44 84/.55);border-radius:12px;padding:3px}#give .pick button{flex:1;min-height:44px;border-radius:9px;font-size:16px}#give .pick [aria-pressed=true]{background:rgb(33 44 84/.12);font-weight:600}
+#give .apps{display:flex;gap:8px}#give .apps button{flex:1;min-height:52px;padding:0 6px;border:1.5px solid rgb(33 44 84/.55);border-radius:12px;font-size:16px;font-weight:600;background:oklch(.85 .145 88)}#give .two_ button{min-height:46px;font-weight:500;background:none}
+#gback{align-self:flex-start;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:4px;margin:-6px 0}
+@media (max-width:600px){#give{margin-top:max(12px,env(safe-area-inset-top))}}
+#gtip{min-height:23px;line-height:1.2;font:var(--hand);font-size:19px;text-align:center}
 #tip{min-height:22px;font:var(--hand);font-size:19px;text-align:center}
 @media (min-aspect-ratio:1/1){
  #cap{text-align:left;left:6vw;right:auto;max-width:40vw}
@@ -73,27 +90,52 @@ button:focus-visible{outline:3px solid oklch(.5 .12 262);outline-offset:-6px;bor
  #gate{padding:9dvh 6vw 0;align-items:flex-start;align-content:flex-start;text-align:left;display:grid;grid-template:auto auto 1fr/auto 1fr;column-gap:10px}#gate b,#gate span:not(.open){grid-column:1/-1}#gate b{max-width:60vw;font-size:min(68px,13dvh)}#gate .ask{width:min(400px,44vw);align-self:end;margin-bottom:clamp(12px,11dvh - 30px,90px)}#gate .open{align-self:end;justify-self:start;margin:0 0 clamp(12px,11dvh - 30px,90px)}
  #foot{left:7vw;right:auto;align-items:flex-start;bottom:7dvh}
 }
+/* small phones */
+@media (max-aspect-ratio:1/1) and (max-height:760px){
+ #end{top:44px}#end h1{font-size:min(8.6vw,34px)}#end p{font-size:18px;margin-top:7px;line-height:1.18}#end .love{font-size:22px}#end .when{font-size:17px}
+ #foot{gap:7px;bottom:max(10px,env(safe-area-inset-bottom))}#foot #count{font-size:20px}#count:not([hidden])+span{display:none}#pass{min-height:46px}#again,#make{min-height:44px;font-size:16px}#foot small{margin-top:-8px}
+}
+/* phones held sideways */
+@media (min-aspect-ratio:1/1) and (max-height:500px){
+ #end{top:14px;width:46vw}#end h1{font-size:min(4.6vw,34px)}#end p{font-size:17px;margin-top:5px;line-height:1.15}#end .love{font-size:19px}#end .when{font-size:16px}
+ #foot{bottom:8px;gap:6px}#foot>span{display:none}#pass{min-height:44px}#again,#make{min-height:44px;font-size:16px}#foot small{margin-top:-6px;font-size:12px}
+ #give{margin-top:8px;padding:8px 18px;width:min(620px,100vw - 32px)}#give form{gap:7px}
+}
 @media (prefers-reduced-motion:reduce){#end>*{transform:none;transition-duration:.3s}}
 </style>
 </head>
 <body>
 <canvas id="c" role="img" aria-label="A small light travels around the world, from Kiribati to Taipei, Bangkok, London, New York and Los Angeles, and finally lights up your window."></canvas>
 <div id="cap" aria-live="polite"><b></b><span></span></div>
-<div id="end"><h1></h1><p>Wherever you're celebrating tonight, I'm sending you a little light for the year ahead.</p><p class="love">Love, Medbua</p><p class="when"></p></div>
-<div id="foot"><span>Tap the Earth to light more windows</span><div class="row"><button id="make">Draw Medbua a card</button><button id="again">Play again</button></div></div>
-<form id="gate" autocomplete="off"><b></b><span>from Medbua</span>
+<div id="end"><h1></h1><p>Wherever you're celebrating tonight, here's a little light for the year ahead.</p><p class="love"></p><p class="when"></p></div>
+<div id="foot"><span id="count" hidden></span><span>Tap the Earth to light more windows</span><button id="pass">Send it to friends</button><div class="row"><button id="make">Draw a card</button><button id="again">Play again</button></div><a class="by" href="https://nalinrampai.com/" target="_blank" rel="noopener">Made by Medbua</a><small>Counts openings and saves cities, never names.</small></div>
+<form id="gate" autocomplete="off"><b></b><span>a little New Year story</span>
 <div class="ask"><label for="nm">Your name</label><input id="nm" placeholder="Your name" maxlength="32" autocomplete="given-name" enterkeyhint="next"><label for="pl">Where will you be at midnight?</label><input id="pl" maxlength="40" list="places" placeholder="Your city" enterkeyhint="go"><datalist id="places"></datalist></div>
 <button class="open">Open</button></form>
 <button id="mute" hidden aria-pressed="false">Sound on</button>
+<dialog id="give" aria-labelledby="givet"><form autocomplete="off">
+<div class="top"><h2 id="givet">Send it to friends</h2><button type="button" id="shut2">Close</button></div>
+<div class="pick" role="group" aria-label="Who is it for?"><button type="button" id="gmany" aria-pressed="true">Lots of friends</button><button type="button" id="gone" aria-pressed="false">One friend</button></div>
+<div class="two"><label>Your name<input id="g1" maxlength="32" autocomplete="given-name" enterkeyhint="next"></label><label>Your city<input id="g4" maxlength="40" list="places" enterkeyhint="next"></label></div>
+<div class="two" id="gthem" hidden><label>Their name<input id="g2" maxlength="32" enterkeyhint="next"></label><label>Their city<input id="g3" maxlength="40" list="places" enterkeyhint="done"></label></div>
+<button type="button" id="gback" hidden></button>
+<p class="fine" id="ghow">Pick an app, then choose as many chats as it lets you. Each friend adds their own name.</p>
+<div class="apps"><button type="button" id="gline">LINE</button><button type="button" id="gwa">WhatsApp</button><button type="button" id="gfb">Messenger</button></div>
+<div class="apps two_"><button type="button" id="gcopy">Copy link</button><button type="button" id="gmore">More apps</button></div>
+<input id="glink" readonly hidden aria-label="Your link"><p id="gtip" role="status"></p><p class="fine">Cities are optional. I save them to see where the lights travel, never the names.</p></form>
+</dialog>
 <dialog id="card" aria-labelledby="cardt">
-<div class="top"><h2 id="cardt">A card for Medbua</h2><button id="shut">Close</button></div>
+<div class="top"><h2 id="cardt">Your card</h2><button id="shut">Close</button></div>
 <canvas id="paper" width="1000" height="1180" role="img" aria-label="Your card. Draw on it with a finger or mouse."></canvas>
+<img id="hold" alt="Your card, ready to save" hidden>
 <div class="tools"><div id="box" role="group" aria-label="Crayons"></div><button id="undo">Undo</button></div>
 <input id="say" maxlength="140" autocomplete="off" placeholder="Write a little note" aria-label="Write a little note">
-<div class="go"><button id="send">Send it to Medbua</button><button id="keep">Save a copy</button></div><p id="tip" role="status"></p>
+<div class="go"><button id="send">Send it</button><button id="keep">Save a copy</button></div><p id="tip" role="status"></p>
 </dialog>
-<script src="places.js?v=1798480943"></script>
-<script src="story.js?v=1798480943"></script>
-<script src="card.js?v=1798480943"></script>
+<script src="places.js?v=1798552169"></script>
+<script src="story.js?v=1798552169"></script>
+<script src="card.js?v=1798552169"></script>
+<script src="count.js?v=1798552169"></script>
+<script src="give.js?v=1798552169"></script>
 </body>
 </html>

@@ -1,7 +1,4 @@
-/* The card people draw for Medbua.
-   INBOX: paste the web address from tools/card-inbox.gs here and "Send" puts cards in Bua's own Google Drive folder.
-   While it is empty, "Send" opens the friend's share menu instead and nothing is stored. */
-const INBOX='';
+/* The card people color in for whoever sent them the story. It leaves through their own share menu; nothing is stored. */
 let cardOpen=false;
 {const box=$('#card'),pc=$('#paper'),x=pc.getContext('2d'),say=$('#say'),tip=$('#tip'),send=$('#send'),PW=1000,PH=1180;
 let strokes=[],now=null,key='coral';
@@ -22,7 +19,7 @@ function words(){const w=say.value.trim();if(!w)return;const lh=/[\u0E00-\u0E7F]
   for(const q of parts(w)){const r=rows[rows.length-1];if(r&&x.measureText((r+q).trimEnd()).width>860)rows.push(q.trimStart());else rows[rows.length-1]=r+q}
   rows=rows.flatMap(r=>{const o=[];let l='';for(const ch of r.trimEnd()){if(x.measureText(l+ch).width>860){o.push(l);l=''}l+=ch}return[...o,l]});px-=4}while(rows.length*(px+4)*lh>262&&px>34);
  x.fillStyle='oklch(.3 .055 262)';x.textAlign='center';x.textBaseline='top';rows.forEach((r,i)=>x.fillText(r,PW/2,52+i*(px+4)*lh))}
-function redraw(){x.setTransform(pc.width/PW,0,0,pc.width/PW,0,0);x.fillStyle='oklch(.975 .012 88)';x.fillRect(0,0,PW,PH);for(const s of strokes)for(let i=0;i<s.p.length;i++)seg_(s,i);
+function redraw(){$('#hold').hidden=true;pc.hidden=false;x.setTransform(pc.width/PW,0,0,pc.width/PW,0,0);x.fillStyle='oklch(.975 .012 88)';x.fillRect(0,0,PW,PH);for(const s of strokes)for(let i=0;i<s.p.length;i++)seg_(s,i);
  const o=v;v=0;x.save();x.translate(PW/2,935);x.scale(.78,.78);x.strokeStyle='oklch(.36 .04 262)';x.lineWidth=5;x.lineCap=x.lineJoin='round';for(const d of LINES)x.stroke(shaky(d,2));x.restore();v=o;words();$('#undo').disabled=!strokes.length}
 const at_=e=>{const r=pc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*PW,(e.clientY-r.top)/r.height*PH]};
 pc.addEventListener('pointerdown',e=>{if(now||e.button)return;e.preventDefault();tip.textContent='';try{pc.setPointerCapture(e.pointerId)}catch(_){}now={k:key,p:[at_(e)],id:e.pointerId};strokes.push(now);seg_(now,0)});
@@ -33,11 +30,14 @@ say.oninput=()=>{tip.textContent='';redraw()};$('#undo').onclick=()=>{strokes.po
 $('#make').onclick=()=>{cardOpen=true;tip.textContent='';box.showModal();redraw();document.fonts?.ready.then(redraw)};
 $('#shut').onclick=()=>box.close();box.addEventListener('close',()=>{cardOpen=false;now=null});
 const ready=()=>{if(strokes.length||say.value.trim()){redraw();return new Promise(r=>pc.toBlob(r,'image/png'))}tip.textContent='Draw or write something first.';return null};
-const fname=()=>`${NAME||'card'} for medbua.png`;
+const fname=()=>FROM?`A card for ${FROM.replace(/[^\p{L}\p{M}\p{N} ]/gu,'')}.png`:'New Year card.png';
+$('#cardt').textContent=FROM?`A card for ${FROM}`:'Your card';send.textContent=FROM?`Send it to ${FROM}`:'Send it';
 send.onclick=async()=>{const p=ready();if(!p)return;const blob=await p;
- if(INBOX){send.disabled=true;tip.textContent='Sending...';try{const r=await fetch(INBOX,{method:'POST',body:JSON.stringify({name:NAME,place:PLACE_,note:say.value.trim(),image:pc.toDataURL('image/png').split(',')[1]})});if(!r.ok||(await r.text())!=='ok')throw 0;tip.textContent='Sent! Medbua will see your card.'}catch(e){tip.textContent="That didn't send. Try again, or save a copy."}send.disabled=false;return}
  const file=new File([blob],fname(),{type:'image/png'});
  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});tip.textContent='Thank you!'}catch(e){if(e.name!=='AbortError')save(blob,1)}}else save(blob,1)};
 $('#keep').onclick=async()=>{const p=ready();if(p)save(await p)};
-function save(blob,sendIt){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);tip.textContent=sendIt?'Your card is saved. Send it to Medbua in any chat.':'Saved. This one is yours.'}
+/* the browsers inside LINE, Messenger and Instagram cannot save files, so show the picture to press and hold */
+const INAPP=/\bLine\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent),hold=$('#hold'),unhold=()=>{hold.hidden=true;pc.hidden=false};
+$('#box').addEventListener('click',unhold);
+function save(blob,sendIt){if(INAPP){hold.src=pc.toDataURL('image/png');hold.hidden=false;pc.hidden=true;tip.textContent=sendIt?`Press and hold the picture, then send it to ${FROM||'someone'}.`:'Press and hold the picture to save it.';return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);tip.textContent=sendIt?`Your card is saved. Send it to ${FROM||'someone'} in any chat.`:'Saved. This one is yours.'}
 }
