@@ -5,14 +5,14 @@ const PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.ma
 let id='',sent=0,many=true;
 const pick=m=>{many=m;$('#gmany').setAttribute('aria-pressed',m);$('#gone').setAttribute('aria-pressed',!m);$('#gthem').hidden=m;$('#ghow').hidden=!m;tip.textContent='';raw.hidden=true};
 $('#gmany').onclick=()=>pick(true);$('#gone').onclick=()=>pick(false);
-const url=()=>{const p=new URLSearchParams({from:a.value.trim()});if(!many){p.set('to',b.value.trim());if(c_.value.trim())p.set('city',c_.value.trim())}p.set('z',ahead(zoneOf(d_.value)));p.set('n',CHAIN+1);id=Math.random().toString(36).slice(2,10);p.set('id',id);return location.origin+location.pathname+'#'+p.toString().replace(/\+/g,'%20')};
-const hello=()=>many?`${a.value.trim()} sent you a little light for 2027.`:`${b.value.trim()}, ${a.value.trim()} sent you a little light for 2027.`;
+const url=()=>{const p=new URLSearchParams({from:a.value.trim()});if(!many){p.set('to',b.value.trim());if(c_.value.trim())p.set('city',c_.value.trim())}p.set('z',ahead(zoneOf(d_.value)));p.set('n',CHAIN+1);id=Math.random().toString(36).slice(2,10);p.set('id',id);/* the ?wish makes chat apps fetch the new preview instead of one they saved earlier */return location.origin+location.pathname+'?wish#'+p.toString().replace(/\+/g,'%20')};
+const hello=()=>'Happy New Year! Wishing you a bright and happy 2027. Open this :)';
 const ok=()=>{raw.hidden=true;for(const[f,t]of many?[[a,'Add your name first.']]:[[a,'Add your name first.'],[b,'Who is it for?']])if(!f.value.trim()){tip.textContent=t;f.focus();return false}return true};
 /* count it, then clear the friend's boxes so the next one is quick */
 const done=t=>{count({kind:'send',link:id,parent:ID,from:listed(d_.value)||HOME,to:many?'':listed(c_.value)});if(many){tip.textContent=t+' Try another app too?';document.activeElement?.blur();return}sent++;tip.textContent=t+(sent>1?` That's ${sent} lights from you.`:'')+" Who's next?";b.value=c_.value='';document.activeElement?.blur()};
 async function copy(u){try{await navigator.clipboard.writeText(u);return true}catch(e){raw.hidden=false;raw.value=u;raw.focus();raw.select();raw.setSelectionRange(0,u.length);let y=false;try{y=document.execCommand('copy')}catch(_){}if(y){raw.hidden=true;raw.blur()}return y}}
 const go=u=>PHONE?location.href=u:window.open(u,'_blank','noopener');
-const APPS={gline:u=>'https://line.me/R/share?text='+encodeURIComponent(hello()+' '+u),gwa:u=>'https://wa.me/?text='+encodeURIComponent(hello()+' '+u)};
+const APPS={gline:u=>'https://line.me/R/share?text='+encodeURIComponent(hello()+'\n'+u),gwa:u=>'https://wa.me/?text='+encodeURIComponent(hello()+'\n'+u)};
 for(const k in APPS)$('#'+k).onclick=()=>{if(!ok())return;const u=url();go(APPS[k](u));done('Off it goes!')};
 /* Messenger only accepts the link, and only on phones. The link is copied too, in case the app does not open. */
 $('#gfb').hidden=!PHONE;
