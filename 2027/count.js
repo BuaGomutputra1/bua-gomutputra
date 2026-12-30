@@ -5,7 +5,7 @@ const COUNTER='';
 const ID=/^[a-z0-9]{1,16}$/.test(ask_('id'))?ask_('id'):'';
 const HOME=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
 const listed=p=>{const t=tidy(p.trim());return PLACES.some(([,n])=>n.includes(t))?t:''};
-/* Google Analytics: visits, openings and sendings. The names live after the # in the link, so Google is only ever given the plain address.
+/* Google Analytics: visits (page_view), pressing start (start_view) and sending (share). The names live after the # in the link, so Google is only ever given the plain address.
    Runs on the real site only, and waits until the page has loaded so the drawing comes first. */
 const GA='G-Q0GW7BRV1N',PLAIN=location.origin+location.pathname;
 window.dataLayer=window.dataLayer||[];
@@ -17,7 +17,7 @@ gtag('js',new Date());
 gtag('config',GA,{page_location:PLAIN,page_title:'New Year 2027',allow_google_signals:false,allow_ad_personalization_signals:false});
 const add=()=>{const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(t)};
 document.readyState==='complete'?add():addEventListener('load',add)}
-async function count(d){tell(d.kind==='send'?'send_light':'open_light');if(!COUNTER)return;try{const r=await fetch(COUNTER,{method:'POST',body:JSON.stringify(d),keepalive:true}),n=(await r.json()).lights;if(n>0){$('#count').textContent=n===1?'The very first little light':`${n.toLocaleString('en-US')} little lights so far`;$('#count').hidden=false}}catch(e){}}
+async function count(d){tell(d.kind==='send'?'share':'start_view');if(!COUNTER)return;try{const r=await fetch(COUNTER,{method:'POST',body:JSON.stringify(d),keepalive:true}),n=(await r.json()).lights;if(n>0){$('#count').textContent=n===1?'The very first little light':`${n.toLocaleString('en-US')} little lights so far`;$('#count').hidden=false}}catch(e){}}
 let opened=false;
 $('#gate').addEventListener('submit',()=>{if(opened)return;opened=true;count({kind:'open',link:ID,to:listed(PLACE_)||HOME})});
 return{count,ID,HOME,listed}})();
