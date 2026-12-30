@@ -20,6 +20,7 @@ const $meter = document.querySelector('.meter b');
 
 
 const E = 60;
+let pre = 0;   // how far the page scrolls normally before the cloth reaches the loom
 let W = 0, H = 0, dpr = 1, mobile = false, T = 7, D = 300, fell = 0, pats = null, dirty = true;
 
 // ---------- patches ----------
@@ -52,8 +53,9 @@ function layout() {
     p.cv.width = Math.ceil(p.w * dpr); p.cv.height = Math.ceil(p.h * dpr);
     p.cv.style.width = `${p.w}px`; p.cv.style.height = `${p.h}px`; p.small = null; p.drawn = null;
   });
-  dirty = true;
+  measurePre(); dirty = true;
 }
+function measurePre() { pre = Math.max(0, sheet.offsetTop + (mobile ? 90 : 130) - (innerHeight - bar.offsetHeight)); }
 
 // ---------- realistic plain-weave texture, built once per thread size ----------
 function makePatterns() {
@@ -378,11 +380,13 @@ function thock() {
 }
 function sizeBody() {
   const travel = maxCloth();
-  document.body.style.height = `${(reduce ? travel : travel / RES) + innerHeight}px`;
+  measurePre();
+  document.body.style.height = `${(reduce ? travel : pre + (travel - pre) / RES) + innerHeight}px`;
 }
 function tick() {
   const st = STEP(), y = scrollY;
   if (reduce) { LS.d = y; LS.v = 0; }
+  else if (y < pre) { LS.d = goal = lastScroll = y; LS.t = 0; }
   else {
     // pull toward the nearest notch; heavy spring, a little overshoot, capped speed
     // going down: slow and heavy the whole way, paced so the last row lands exactly at the bottom
@@ -391,11 +395,10 @@ function tick() {
     const maxY = Math.max(1, document.documentElement.scrollHeight - innerHeight), MD = maxCloth();
     if (dy > 0) goal += dy * clamp((MD - goal) / Math.max(1, maxY - (y - dy)), 0, 1);
     else if (dy < 0) goal += dy;
-    goal = clamp(goal, 0, MD);
-    if (y <= 0) goal = 0;
-    if (goal === 0 && y > 2 && dy < 0) { scrollTo(0, 0); lastScroll = 0; }
+    goal = clamp(goal, pre, MD);
+    if (goal === pre && y > pre + 2 && dy < 0) { scrollTo({ top: pre, behavior: 'instant' }); lastScroll = pre; }
     const up = dy < 0 || LS.goingUp && dy === 0; LS.goingUp = up;
-    const target = Math.round(goal / st) * st, now = performance.now();
+    const target = pre + Math.round((goal - pre) / st) * st, now = performance.now();
     const steps = Math.min(30, Math.max(1, Math.round((now - (LS.t || now - 16.7)) / 16.7))); LS.t = now;
     const pull = up ? .2 : .05, cap = st * (up ? .7 : .12);
     for (let i = 0; i < steps; i++) {
@@ -403,9 +406,9 @@ function tick() {
     }
     if (Math.abs(target - LS.d) < .05) LS.d = target;
   }
-  const n = Math.floor(LS.d / st + 1e-6);
+  const wd = Math.max(0, LS.d - pre), n = Math.floor(wd / st + 1e-6);
   if (n !== LS.n) { LS.beatAt = performance.now(); if (Math.abs(n - LS.n) === 1) { thock(); if (navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(8); } LS.n = n; }
-  LS.band = LS.d - n * st; LS.frac = LS.band / st; LS.ltr = n % 2 === 0;
+  LS.band = wd - n * st; LS.frac = LS.band / st; LS.ltr = n % 2 === 0;
   const sr = sheet.getBoundingClientRect();
   LS.sx = LS.ltr ? sr.left + LS.frac * sr.width : sr.right - LS.frac * sr.width;
   const key = `${LS.d.toFixed(2)}|${W}|${H}`;
@@ -415,7 +418,9 @@ function tick() {
     world.style.transform = `translate3d(0, ${-LS.d}px, 0)`;
     // once the footer arrives, the loom stops being pinned and rides up just above it
     const lift = Math.max(0, innerHeight - foot.getBoundingClientRect().top);
-    bar.style.transform = lift ? `translate3d(0, ${-lift}px, 0)` : '';
+    const sink = Math.max(0, pre - LS.d);   // the loom rides in with the cloth, then stays put
+    bar.style.transform = lift || sink ? `translate3d(0, ${sink - lift}px, 0)` : '';
+    $hint.style.visibility = sink > 60 ? 'hidden' : '';
     $hint.style.marginBottom = `${lift}px`;
     fell = bar.getBoundingClientRect().top + E + 2;
     const s2 = sheet.getBoundingClientRect(), cut = fell - s2.top, cutB = cut - LS.band, xs = LS.sx - s2.left;

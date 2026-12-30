@@ -830,3 +830,58 @@ if (emRig) {
   scrub.addEventListener('input', draw);
   new ResizeObserver(draw).observe(cv);
 }
+
+// ---------- The Cube: drag, arrow keys or the six buttons turn it ----------
+(() => {
+  const stage = document.querySelector('.cube-stage'); if (!stage) return;
+  const cube = stage.querySelector('.cube-3d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const picks = [...document.querySelectorAll('.cube-picks button')], notes = [...document.querySelectorAll('.cube-note > div')];
+  // the turn that brings each side to the front, and which way each side points
+  const TO = { suitcase: [0, 0], lotus: [0, -90], friends: [0, 180], bangkok: [0, 90], words: [-90, 0], map: [90, 0] };
+  const N = { suitcase: [0, 0, 1], lotus: [1, 0, 0], friends: [0, 0, -1], bangkok: [-1, 0, 0], words: [0, -1, 0], map: [0, 1, 0] };
+  const rad = Math.PI / 180;
+  let x = -26, y = -38, tx = x, ty = y, vx = 0, vy = 0, drag = null, raf = 0, front = '';
+  const show = k => {
+    if (k === front) return; front = k;
+    picks.forEach(b => b.setAttribute('aria-pressed', b.dataset.side === k)); notes.forEach(n => { n.hidden = n.dataset.note !== k; });
+  };
+  function paint() {
+    cube.style.transform = `rotateX(${x}deg) rotateY(${y}deg)`;
+    const cy = Math.cos(y * rad), sy = Math.sin(y * rad), cx = Math.cos(x * rad), sx = Math.sin(x * rad);
+    for (const k in N) {
+      const [a, b, c] = N[k], X = a * cy + c * sy, z1 = -a * sy + c * cy, Y = b * cx - z1 * sx, Z = b * sx + z1 * cx;
+      const light = Math.max(0, X * -.35 + Y * -.62 + Z * .7);
+      cube.querySelector(`.cf-${k}`).style.setProperty('--dim', (.42 * (1 - Math.min(1, light * 1.25))).toFixed(3));
+      N[k].z = Z;
+    }
+  }
+  const nearest = () => Object.keys(N).reduce((a, b) => (N[b].z > N[a].z ? b : a));
+  function loop() {
+    raf = 0;
+    if (!drag) {
+      if (Math.abs(vx) + Math.abs(vy) > .02) { tx = Math.max(-90, Math.min(90, tx + vx)); ty += vy; vx *= .9; vy *= .9; }
+      x += (tx - x) * (still ? 1 : .12); y += (ty - y) * (still ? 1 : .12);
+    } else { x = tx; y = ty; }
+    paint(); if (drag || Math.abs(vx) + Math.abs(vy) > .02) show(nearest());
+    if (drag || Math.abs(vx) + Math.abs(vy) > .02 || Math.abs(tx - x) + Math.abs(ty - y) > .05) go();
+  }
+  const go = () => { raf = raf || requestAnimationFrame(loop); };
+  stage.addEventListener('pointerdown', e => { if (e.button) return; drag = [e.clientX, e.clientY]; tx = x; ty = y; vx = vy = 0; stage.setPointerCapture(e.pointerId); go(); });
+  stage.addEventListener('pointermove', e => {
+    if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; drag = [e.clientX, e.clientY];
+    vy = dx * .45; vx = -dy * .45; ty += vy; tx = Math.max(-90, Math.min(90, tx + vx)); stage.classList.add('used');
+  });
+  const end = () => { if (!drag) return; drag = null; const cap = v => (still ? 0 : Math.max(-6, Math.min(6, v))); vx = cap(vx); vy = cap(vy); go(); };
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => stage.addEventListener(t, end));
+  stage.addEventListener('keydown', e => {
+    const d = { ArrowLeft: [0, 30], ArrowRight: [0, -30], ArrowUp: [-30, 0], ArrowDown: [30, 0] }[e.key]; if (!d) return;
+    e.preventDefault(); vx = vy = 0; tx = Math.max(-90, Math.min(90, tx + d[0])); ty += d[1]; stage.classList.add('used'); go();
+    const ox = x, oy = y; x = tx; y = ty; paint(); show(nearest()); x = ox; y = oy; paint();
+  });
+  picks.forEach(b => b.addEventListener('click', () => {
+    const [a, c] = TO[b.dataset.side]; vx = vy = 0; tx = a; ty = c + Math.round((y - c) / 360) * 360;
+    if (a === 0) { tx = -12; ty -= 14; } else tx = a * .82;
+    show(b.dataset.side); stage.classList.add('used'); go();
+  }));
+  paint(); show('suitcase');
+})();
